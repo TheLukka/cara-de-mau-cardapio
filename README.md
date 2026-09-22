@@ -24,7 +24,7 @@ npm run dev
 
 A demonstração abre em `http://127.0.0.1:4173`. Pare e reinicie `npm run dev` após editar para refazer os arquivos gerados. Nenhuma variável de ambiente é necessária para esse modo.
 
-`npm run verify` verifica a sintaxe, executa os testes da simulação e do Worker com SQLite em memória, constrói o alvo Vercel e testa rotas/arquivos da demonstração. GitHub Actions executará a mesma verificação em PRs quando o repositório estiver conectado.
+`npm run verify` verifica a sintaxe, executa os testes da simulação e do Worker com SQLite em memória, constrói o alvo Vercel e testa rotas/arquivos da demonstração. GitHub Actions já executa essa verificação nos PRs para a `main` e nos pushes para a `main`.
 
 ### Mapa do código
 
