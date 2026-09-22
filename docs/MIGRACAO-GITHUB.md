@@ -13,9 +13,10 @@
 - Endereço público: https://cara-de-mau-rodizio-demo.vercel.app/
 - Publicação inicial realizada por upload de arquivos, **não por GitHub**.
 - O [PR #1](https://github.com/TheLukka/cara-de-mau-cardapio/pull/1) está aberto na branch `chore/github-agent-workflow`, sem merge. O workflow `Verify` passou no commit `064ff631b10f5057465ab7036668325ed5f48658` (execução `35676844525`): 19 arquivos JavaScript verificados, 15 testes aprovados e os dois builds concluídos.
-- O acesso ao projeto existente da Vercel foi confirmado pelo navegador autenticado. As configurações de build, saída e instalação foram enviadas pelo botão Save; confirme sua persistência quando a conexão Git for retomada.
-- A conexão Git está pendente da autorização do aplicativo Vercel no GitHub. A tela solicita verificação da identidade, leitura dos endereços de e-mail, conhecimento dos recursos acessíveis e atuação em nome da conta. A autorização não foi concluída; depois dela ainda será necessário conferir as permissões de instalação e selecionar somente este repositório.
-- Nenhum preview originado do GitHub foi confirmado. O acesso ao projeto pelo navegador não corrige o `403` observado anteriormente na integração Vercel do agente.
+- O aplicativo Vercel foi autorizado e instalado com seleção exclusiva de `TheLukka/cara-de-mau-cardapio`. A tela Git do projeto existente confirma o repositório conectado.
+- A persistência do build foi conferida: framework Other, raiz do repositório, Node.js 24.x, instalação `npm ci`, build `npm run build:vercel` e saída `vercel-dist`.
+- Os ambientes confirmam `main` como branch de produção e as demais branches como Preview. A produção existente continua sendo o upload anterior; o PR permanece sem merge.
+- A primeira publicação Preview pelo GitHub será verificada a partir desta atualização da branch. Consulte os checks do PR para o resultado; conexão configurada não comprova que o build terminou.
 
 Atualize este documento quando cada etapa for realmente concluída; não trate a lista abaixo como comprovante de execução.
 
@@ -28,9 +29,9 @@ Atualize este documento quando cada etapa for realmente concluída; não trate a
 - [x] Confirmar a árvore da versão base, os assets binários e o commit da `main` no GitHub.
 - [x] Configurar o GitHub como remoto principal, preservando o remoto anterior como `sites-backup`.
 - [x] Confirmar acesso ao projeto **existente** da Vercel.
-- [ ] Autorizar a integração GitHub–Vercel somente para esse repositório.
-- [ ] Conectar o repositório nas configurações Git do projeto existente.
-- [ ] Confirmar as configurações de build abaixo; não apontar para o Worker/D1.
+- [x] Autorizar a integração GitHub–Vercel somente para esse repositório.
+- [x] Conectar o repositório nas configurações Git do projeto existente.
+- [x] Confirmar as configurações de build abaixo; não apontar para o Worker/D1.
 - [x] Abrir PR da organização do projeto sem merge automático.
 - [x] Verificar GitHub Actions no commit inicial do PR (`064ff631`).
 - [ ] Verificar GitHub Actions e uma publicação Preview no mesmo commit final do PR.
