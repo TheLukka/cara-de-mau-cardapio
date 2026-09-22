@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#181616">
+  <meta name="description" content="Escolha os sabores do Cara de Mau, ajuste a quantidade de fatias e revise o pedido da sua mesa.">
+  <title>Cara de Mau · Cardápio pirata</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%239a282e'/%3E%3Cpath d='M20 11v19M13 18h14M8 25c0 8 24 8 24 0M8 25l-2 3m2-3 4 1m20-1 2 3m-2-3-4 1' fill='none' stroke='%23f5deb0' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='9' r='3' fill='none' stroke='%23f5deb0' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=pedidos-3">
+  <script src="menu.js" defer></script>
+  <script src="app.js?v=pedidos-3" defer></script>
+  <link rel="stylesheet" href="orders.css?v=4">
+  <link rel="stylesheet" href="team.css?v=4">
+  <script src="orders.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#cardapio">Ir para o cardápio</a>
+  <header class="topbar">
+    <div class="topbar-inner shell">
+      <a class="brand" href="#" aria-label="Cara de Mau, início"><img src="assets/logo.svg" alt="Cara de Mau" width="156" height="43"><span class="brand-divider"></span><span class="brand-place">PORTO CARA DE MAU<small>GRAMADO · RS</small></span></a>
+      <nav aria-label="Navegação principal">
+        <a class="menu-login" href="/login">LOGIN</a>
+        <button class="order-trigger" type="button" data-open-cart>Meu pedido <span data-cart-count>0</span></button>
+        <button class="list-trigger" type="button" data-open-list><span data-icon="bookmark"></span><span>Favoritos</span><span class="list-count" data-list-count>0</span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="trial-banner"><div class="shell"><span class="trial-dot"></span><strong>Ambiente de teste</strong><span>Os pedidos não entram na produção do restaurante.</span><a href="/cozinha">Painel da cozinha</a></div></div>
+    <section class="table-strip shell" aria-label="Atendimento da mesa"><div><span class="table-kicker">SUA MESA</span><strong id="table-label">Não configurada</strong><button type="button" id="configure-table" class="text-button">Configurar mesa</button></div><button type="button" class="history-button" id="open-history">Meus pedidos <span id="history-count">0</span></button></section>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image"><img src="assets/hero.webp" alt="A tripulação pirata do Cara de Mau" width="946" height="775" fetchpriority="high"></div>
+      <div class="hero-inner shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span data-icon="anchor"></span> CARDÁPIO DA TRIPULAÇÃO</p>
+          <h1 id="hero-title">Seus sabores.<br><em>Fatia por fatia.</em></h1>
+          <p class="hero-description"><span class="desktop-only">Escolha, ajuste as fatias e revise seu pedido.</span><span class="mobile-only">Escolha o sabor e a quantidade de fatias.</span></p>
+          <div class="hero-numbers"><span><strong>85</strong> salgadas</span><i aria-hidden="true"></i><span><strong>35</strong> doces</span><span class="hero-rule" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <span class="hero-bottom" aria-hidden="true"></span>
+    </section>
+    <section id="cardapio" class="menu-section" aria-labelledby="menu-title">
+      <div class="menu-toolbar">
+        <div class="shell toolbar-inner">
+          <div class="category-row" role="group" aria-label="Categoria de pizza">
+            <button type="button" class="category active" data-category="all" aria-pressed="true"><span data-icon="compass"></span><span class="desktop-only">Todos os sabores</span><span class="mobile-only">Todas</span><span class="category-count">120</span></button>
+            <button type="button" class="category" data-category="carne" aria-pressed="false"><span data-icon="flame"></span><span class="desktop-only">Com carne</span><span class="mobile-only">Carnes</span><span class="category-count">57</span></button>
+            <button type="button" class="category" data-category="veg" aria-pressed="false"><span data-icon="leaf"></span><span>Sem carne</span><span class="category-count">28</span></button>
+            <button type="button" class="category" data-category="doce" aria-pressed="false"><span data-icon="cookie"></span><span>Doces</span><span class="category-count">35</span></button>
+          </div>
+          <div class="search-row">
+            <div class="search-field"><span data-icon="search"></span><label class="sr-only" for="search">Buscar por nome, sabor ou ingrediente</label><input id="search" type="search" placeholder="Busque um sabor ou ingrediente…" autocomplete="off"><button class="search-clear icon-button" type="button" id="clear-search" aria-label="Limpar busca" hidden><span data-icon="x"></span></button></div>
+            <div class="meat-field"><span data-icon="sliders"></span><label class="sr-only" for="meat">Filtrar por tipo de carne</label><select id="meat"><option value="">Todos os tipos de carne</option><option value="frango">Frango e aves</option><option value="bovino">Carne bovina</option><option value="suino">Suína e embutidos</option><option value="peixe">Peixe e frutos do mar</option><option value="ovino">Cordeiro</option></select><span class="select-chevron" data-icon="chevron"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="shell results-shell">
+        <div class="results-heading"><div class="results-title"><h2 id="menu-title">Explore o cardápio</h2><span id="results-count" aria-live="polite" aria-atomic="true">120 sabores</span></div><p class="selection-hint"><span data-icon="bookmark"></span>Guarde os que quer provar</p><button class="text-button reset-filters" type="button" id="reset-filters" hidden>Limpar filtros <span data-icon="x"></span></button></div>
+        <p class="category-note" id="category-note" hidden></p>
+        <div class="pizza-grid" id="pizza-grid"></div>
+        <div class="empty-state" id="empty-state" hidden><span class="empty-icon" data-icon="compass"></span><h3>Nenhum sabor à vista</h3><p>Tente outro ingrediente ou explore o cardápio completo.</p><button class="primary-button" id="empty-reset" type="button">Ver todos os sabores</button></div>
+        <noscript><p class="noscript">Ative o JavaScript para buscar sabores e montar sua lista. Você também pode consultar o <a href="https://sabores.carademau.com.br/">cardápio de origem</a>.</p></noscript>
+        <aside class="menu-note" aria-label="Informações sobre os ingredientes"><span data-icon="info"></span><p><strong>Uma dica da tripulação</strong>As salgadas sem carne levam queijo e não são veganas. Ingredientes e disponibilidade podem mudar; confirme com a tripulação. Os favoritos guardam suas preferências. Para montar um pedido, use os botões de fatias.</p></aside>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><div class="footer-brand"><span data-icon="anchor"></span><span>Porto Cara de Mau <small>GRAMADO · RS</small></span></div><p>120 maneiras de encontrar seu tesouro.</p><a href="https://sabores.carademau.com.br/" target="_blank" rel="noopener noreferrer">Consultar cardápio de origem<span data-icon="external"></span></a></div></footer>
+  <button type="button" class="floating-list" data-open-list hidden><span data-icon="bookmark"></span><span class="floating-label">Favoritos</span><span class="list-count" data-list-count>0</span></button>
+  <dialog id="list-dialog" class="list-dialog" aria-labelledby="list-title" aria-describedby="list-description">
+    <div class="drawer-header"><div><p class="drawer-eyebrow">SEU MAPA DE SABORES</p><h2 id="list-title">Quero provar <span data-list-count>0</span></h2></div><button type="button" class="icon-button close-dialog" aria-label="Fechar minha lista"><span data-icon="x"></span></button></div>
+    <p class="drawer-description" id="list-description">Seus sabores favoritos, reunidos para a hora do rodízio.</p>
+    <div id="list-content" class="list-content"></div>
+    <div class="drawer-footer"><p id="storage-note"><span data-icon="bookmark"></span>Salva neste navegador, neste aparelho.</p><button type="button" class="primary-button close-dialog">Continuar explorando <span data-icon="arrow"></span></button></div>
+  </dialog>
+
+  <button type="button" class="cart-bar" data-open-cart hidden><span class="cart-symbol" aria-hidden="true">＋</span><span><strong>Revisar pedido</strong><small id="cart-bar-summary">0 fatias</small></span><span aria-hidden="true">→</span></button>
+  <dialog id="cart-dialog" class="order-dialog" aria-labelledby="cart-title">
+    <div class="drawer-header"><div><p class="drawer-eyebrow">PEDIDO POR FATIAS</p><h2 id="cart-title">Seu pedido</h2></div><button type="button" class="icon-button" data-close-order aria-label="Fechar pedido">✕</button></div>
+    <div class="order-scroll"><div class="checkout-table"><span>Entrega na <strong id="checkout-table">mesa não configurada</strong></span><button type="button" class="text-button" id="checkout-configure">Configurar</button></div><div id="cart-items"></div><div id="cart-extras" hidden><label class="field-label" for="order-note">Observação <span>opcional</span></label><textarea id="order-note" maxlength="200" rows="2" placeholder="Algo que a tripulação precisa saber?"></textarea><div class="cart-total"><span>Total do pedido</span><strong id="cart-total">0 fatias</strong></div></div><p class="form-error" id="cart-error" role="alert" hidden></p><div id="order-success" hidden></div></div>
+    <div class="order-bottom"><p id="checkout-hint">Revise as fatias e a mesa antes de confirmar.</p><button type="button" class="primary-button" id="submit-order" disabled>Confirmar pedido de teste</button><button type="button" class="secondary-button" data-close-order>Continuar escolhendo</button></div>
+  </dialog>
+  <dialog id="table-dialog" class="small-dialog" aria-labelledby="table-title"><div class="small-dialog-head"><h2 id="table-title">Configuração da equipe</h2><button class="icon-button" type="button" data-close-table aria-label="Fechar configuração">✕</button></div><p>Peça à equipe para vincular este tablet à sua mesa. O administrador ou o responsável pelas mesas precisa entrar pelo LOGIN.</p><p>Seu carrinho fica guardado enquanto a equipe configura o tablet.</p><a class="primary-button" id="table-login-link" href="/login?area=mesas">Entrar para configurar</a></dialog>
+  <dialog id="history-dialog" class="order-dialog" aria-labelledby="history-title"><div class="drawer-header"><div><p class="drawer-eyebrow">ACOMPANHE SUA MESA</p><h2 id="history-title">Meus pedidos</h2></div><button class="icon-button" type="button" data-close-history aria-label="Fechar meus pedidos">✕</button></div><div class="order-scroll" id="order-history"><p>Carregando pedidos…</p></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

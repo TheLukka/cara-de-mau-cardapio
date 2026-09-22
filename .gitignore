@@ -1,0 +1,13 @@
+.sites-runtime/
+.env
+.env.*
+!.env.example
+node_modules/
+
+dist/
+
+.env.local
+
+.wrangler/
+vercel-dist/
+.vercel/
