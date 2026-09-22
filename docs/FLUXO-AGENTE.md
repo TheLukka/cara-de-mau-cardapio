@@ -2,7 +2,7 @@
 
 ## Como vamos trabalhar
 
-O GitHub é a fonte principal do código. A conexão da Vercel será usada para previews e para a versão pública da **demonstração**; consulte `MIGRACAO-GITHUB.md` para saber o que já foi validado. Não é necessário refazer o cardápio nem contratar outro serviço para organizar o código.
+O GitHub é a fonte principal do código. A integração Git da Vercel já gera previews da **demonstração**; consulte `MIGRACAO-GITHUB.md` para saber o que foi validado. Um merge aprovado na `main` pode atualizar a versão pública. Não é necessário refazer o cardápio nem contratar outro serviço para organizar o código.
 
 | Etapa | Resultado esperado |
 | --- | --- |
@@ -13,7 +13,7 @@ O GitHub é a fonte principal do código. A conexão da Vercel será usada para 
 | Vercel cria o preview | Link para testar antes de mudar o endereço principal |
 | Você aprova o merge | Atualização da branch de produção e novo deploy |
 
-Previews automáticos só estarão ativos depois de conectar o repositório ao projeto Vercel e verificar um deploy originado de uma branch. Um arquivo `vercel.json` sozinho não estabelece essa conexão.
+O primeiro preview automático foi validado a partir de uma atualização de `chore/github-agent-workflow`. A Vercel acompanha a `main` para produção e as outras branches para Preview. Em cada PR, confirme os checks do commit mais recente e abra o endereço indicado pela Vercel antes de aprovar o merge.
 
 ## Exemplo de tarefa
 

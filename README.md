@@ -10,7 +10,7 @@ Cardápio responsivo com 120 sabores, favoritos, solicitações por fatias e pai
 - [Fluxo de trabalho por branch, testes e PR](docs/FLUXO-AGENTE.md)
 - [Estado e checklist da migração para GitHub](docs/MIGRACAO-GITHUB.md)
 
-O repositório principal é [TheLukka/cara-de-mau-cardapio](https://github.com/TheLukka/cara-de-mau-cardapio), privado. A publicação inicial da Vercel foi feita por upload; previews automáticos ainda dependem de conectar e validar a integração Git. O estado confirmado está em `docs/MIGRACAO-GITHUB.md`.
+O repositório principal é [TheLukka/cara-de-mau-cardapio](https://github.com/TheLukka/cara-de-mau-cardapio), privado. A integração Git da Vercel está conectada e o primeiro preview automático foi validado. O [PR #1](https://github.com/TheLukka/cara-de-mau-cardapio/pull/1) reúne a organização do projeto, os checks e o link para revisão. A produção ainda usa o upload inicial até que um merge seja aprovado. O estado confirmado está em `docs/MIGRACAO-GITHUB.md`.
 
 ### Executar e validar
 

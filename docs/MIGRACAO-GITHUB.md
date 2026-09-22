@@ -16,7 +16,9 @@
 - O aplicativo Vercel foi autorizado e instalado com seleção exclusiva de `TheLukka/cara-de-mau-cardapio`. A tela Git do projeto existente confirma o repositório conectado.
 - A persistência do build foi conferida: framework Other, raiz do repositório, Node.js 24.x, instalação `npm ci`, build `npm run build:vercel` e saída `vercel-dist`.
 - Os ambientes confirmam `main` como branch de produção e as demais branches como Preview. A produção existente continua sendo o upload anterior; o PR permanece sem merge.
-- A primeira publicação Preview pelo GitHub será verificada a partir desta atualização da branch. Consulte os checks do PR para o resultado; conexão configurada não comprova que o build terminou.
+- A primeira publicação automática pelo GitHub foi concluída em Preview no commit `44beeac8de691e537334eb288cb08744196700e3`: deployment `FjF2HVGoC2A4iWVkH7LiTWPz39jt`, status **Ready**, build de 5 segundos. O GitHub Actions também passou nesse mesmo commit (execução `35751010690`, job `106824826044`).
+- [Primeiro preview verificado](https://cara-de-mau-rodizio-demo-8ifuuv9th-edulukauu-5012.vercel.app/): cardápio com 120 sabores, perfis simulados e fluxo mesa 82 → uma fatia de Ancorada → confirmação → cozinha em **Aguardando avaliação**, no mesmo navegador. Não houve impressão física nem teste entre aparelhos.
+- Novos commits geram novos previews. Para revisar a versão atual, use os checks e o link do commit mais recente no PR; o endereço acima registra o primeiro teste concluído.
 
 Atualize este documento quando cada etapa for realmente concluída; não trate a lista abaixo como comprovante de execução.
 
@@ -34,7 +36,7 @@ Atualize este documento quando cada etapa for realmente concluída; não trate a
 - [x] Confirmar as configurações de build abaixo; não apontar para o Worker/D1.
 - [x] Abrir PR da organização do projeto sem merge automático.
 - [x] Verificar GitHub Actions no commit inicial do PR (`064ff631`).
-- [ ] Verificar GitHub Actions e uma publicação Preview no mesmo commit final do PR.
+- [x] Verificar GitHub Actions e uma publicação Preview no mesmo commit (`44beeac8`).
 - [ ] Revisar o preview com Lukka antes de promover/atualizar a produção.
 
 ## Build da Vercel
