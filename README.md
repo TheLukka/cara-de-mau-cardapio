@@ -1,8 +1,47 @@
 # Cara de Mau · Cardápio pirata
 
-Cardápio responsivo com 120 sabores, favoritos, pedidos por fatias, painel da cozinha e login com perfis da equipe. Esta versão registra pedidos duráveis para testes privados; não envia pedidos à produção nem aciona impressão automática.
+Cardápio responsivo com 120 sabores, favoritos, solicitações por fatias e painel da cozinha. A versão pública na Vercel é uma **demonstração local no navegador**, com perfis fictícios: não sincroniza tablets, não tem login real e não imprime automaticamente. O protótipo anterior Worker/D1 permanece no código, separado desse alvo.
 
-## Publicação e desenvolvimento
+## Começar pelo projeto certo
+
+- [Demonstração publicada](https://cara-de-mau-rodizio-demo.vercel.app/)
+- [Apresentação para o TI](https://cara-de-mau-rodizio-demo.vercel.app/avaliacao)
+- [Instruções para agentes](AGENTS.md)
+- [Fluxo de trabalho por branch, testes e PR](docs/FLUXO-AGENTE.md)
+- [Estado e checklist da migração para GitHub](docs/MIGRACAO-GITHUB.md)
+
+O repositório principal é [TheLukka/cara-de-mau-cardapio](https://github.com/TheLukka/cara-de-mau-cardapio), privado. A publicação inicial da Vercel foi feita por upload; previews automáticos ainda dependem de conectar e validar a integração Git. O estado confirmado está em `docs/MIGRACAO-GITHUB.md`.
+
+### Executar e validar
+
+Use **Node.js 24** (arquivo `.nvmrc`):
+
+```bash
+npm ci
+npm run verify
+npm run dev
+```
+
+A demonstração abre em `http://127.0.0.1:4173`. Pare e reinicie `npm run dev` após editar para refazer os arquivos gerados. Nenhuma variável de ambiente é necessária para esse modo.
+
+`npm run verify` verifica a sintaxe, executa os testes da simulação e do Worker com SQLite em memória, constrói o alvo Vercel e testa rotas/arquivos da demonstração. GitHub Actions executará a mesma verificação em PRs quando o repositório estiver conectado.
+
+### Mapa do código
+
+| Pasta/arquivo | Função |
+| --- | --- |
+| `public/` | Interface compartilhada, cardápio, imagens e fontes |
+| `demo/` | Perfis fictícios, motor local e apresentação ao TI |
+| `scripts/build-vercel.mjs` | Gera a demonstração estática em `vercel-dist/` |
+| `server/`, `db/`, `drizzle/` | Protótipo anterior com Worker/D1; não é executado na Vercel |
+| `scripts/build.mjs` | Gera o Worker anterior em `dist/` |
+| `tests/` | Testes locais, sem pedidos reais |
+| `.github/` | Verificação automática e modelos de tarefas/PRs |
+| `docs/` | Fluxo do agente e migração |
+
+Edite as fontes, nunca `dist/` ou `vercel-dist/`. Não envie `Infos.txt`, dados de clientes ou credenciais ao repositório.
+
+## Protótipo anterior: publicação e desenvolvimento em Sites
 
 A interface editável está em `public/`. As rotas de pedidos ficam em `server/worker.mjs`; o esquema está em `db/schema.ts`, com migrações Drizzle versionadas. `npm run build` produz um Worker compatível com Cloudflare e o contrato de publicação do Sites. `npm test` verifica os fluxos de pedidos contra SQLite real.
 

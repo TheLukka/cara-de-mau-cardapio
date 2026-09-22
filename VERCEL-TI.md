@@ -10,6 +10,8 @@ O alvo anterior do Sites continua separado: `npm run build` gera o Worker com D1
 
 ## Publicar na Vercel
 
+O projeto demonstrativo já foi publicado por upload em https://cara-de-mau-rodizio-demo.vercel.app/ . Para a migração Git, **reutilize `cara-de-mau-rodizio-demo` no espaço `edulukauu-5012`**, sem substituir o cardápio original ou criar outro endereço desnecessariamente. O estado da conexão está em `docs/MIGRACAO-GITHUB.md`.
+
 O `vercel.json` da raiz já define framework sem preset, comando `npm run build:vercel`, saída `vercel-dist` e URLs sem extensão HTML. Não exige variáveis de ambiente nem banco para esta simulação.
 
 No computador autenticado na conta Vercel, a partir da raiz do projeto:
@@ -20,13 +22,15 @@ npm run build:vercel
 npx vercel
 ```
 
-Escolha um projeto separado para a apresentação, por exemplo `cara-de-mau-rodizio-demo`, para preservar o site anterior. O comando retorna o endereço da prévia. Para publicar no endereço de produção desse projeto demonstrativo, depois de revisar:
+Vincule ao projeto demonstrativo existente `cara-de-mau-rodizio-demo`, preservando o site original. O comando retorna o endereço da prévia. Para publicar no endereço de produção desse projeto demonstrativo, somente depois de revisar e receber autorização:
 
 ```bash
 npx vercel --prod
 ```
 
 Também é possível importar este código por um repositório Git conectado à Vercel, usando a raiz do projeto. A publicação depende de autenticação na conta Vercel. Não cole tokens em arquivos do projeto nem no código do navegador.
+
+No novo fluxo, prefira a integração Git nativa para os deploys e GitHub Actions somente para os testes. Branches de trabalho geram previews; a `main` é a branch de produção. Não faça merge automaticamente. `vercel.json` não conecta as contas sozinho.
 
 Referências oficiais: [configuração do projeto](https://vercel.com/docs/project-configuration) e [publicação pela CLI](https://vercel.com/docs/cli/deploy).
 
@@ -63,4 +67,6 @@ Comparar com o processo atual: solicitações por mesa, tempo do pirata na colet
 
 ## Validação realizada
 
-Os três testes em `tests/demo.test.mjs` cobrem limite de sabores/fatias, bloqueio por mesa, pausa, confirmação repetida, autorização manual, transições e separação dos perfis simulados. Um teste de integração em DOM simulado percorreu as telas e confirmou a preservação dos 120 sabores e a impressão somente após autorizar. Não houve teste físico com impressora nem validação de carga ou inspeção visual em navegador.
+Os três testes em `tests/demo.test.mjs` cobrem limite de sabores/fatias, bloqueio por mesa, pausa, confirmação repetida, autorização manual, transições e separação dos perfis simulados. Um teste de integração em DOM simulado percorreu as telas e confirmou a preservação dos 120 sabores e a impressão somente após autorizar. Após a publicação, o cardápio também foi inspecionado no navegador e uma solicitação da mesa 82 foi conferida na fila de avaliação. Não houve teste físico com impressora nem validação de carga.
+
+A organização para GitHub adiciona `tests/build/vercel.test.mjs`, com testes do artefato, referências locais, rotas sem extensão e isolamento do servidor de demonstração. Execute `npm run verify` antes de abrir um PR. Isso não substitui a verificação visual das mudanças futuras.

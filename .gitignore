@@ -11,3 +11,10 @@ dist/
 .wrangler/
 vercel-dist/
 .vercel/
+coverage/
+test-results/
+playwright-report/
+*.log
+*.pem
+*.key
+.DS_Store
