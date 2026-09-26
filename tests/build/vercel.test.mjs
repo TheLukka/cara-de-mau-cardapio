@@ -26,7 +26,7 @@ test('Vercel publica somente o cardápio de consulta com os 120 sabores', async 
   for (const file of ['demo.js', 'engine.js', 'orders.js', 'kitchen.js', 'login.html', 'cozinha.html', 'mesas.html', 'avaliacao.html', 'server/index.js', '.env']) {
     await assert.rejects(access(path.join(root, file)), { code: 'ENOENT' });
   }
-  assert.deepEqual((await readdir(root)).sort(), ['app.js','assets','favorites.js','index.html','menu.js','robots.txt','styles.css'].sort());
+  assert.deepEqual((await readdir(root)).sort(), ['app.js','assets','favorites.js','index.html','menu.js','motion.js','robots.txt','styles.css'].sort());
 });
 
 test('a página publicada referencia somente assets locais existentes', async () => {
@@ -44,6 +44,7 @@ test('a página publicada referencia somente assets locais existentes', async ()
   assert.match(html, /loading="lazy"/);
   assert.match(html, /fetchpriority="high"/);
   assert.match(await read('styles.css'), /prefers-reduced-motion:reduce/);
+  assert.match(await read('motion.js'), /prefers-reduced-motion: reduce/);
 });
 
 test('servidor local serve cardápio e assets, mas não rotas de pedidos', async t => {

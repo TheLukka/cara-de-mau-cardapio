@@ -35,7 +35,37 @@ test('busca e categorias não se tornam pedidos', async ({ page }) => {
 test('redução de movimento mantém o estado vazio legível', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
+  await expect(page.locator('#launch-screen')).toBeHidden();
   await page.getByRole('button', { name: /Favoritos 0/ }).click();
   await expect(page.getByText('Nenhum sabor guardado ainda')).toBeVisible();
   expect(await page.locator('#empty-state').evaluate(element => getComputedStyle(element).animationName)).toBe('none');
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+  expect(await page.locator('.hero').evaluate(element => element.style.getPropertyValue('--hero-travel'))).toBe('');
+});
+
+test('abertura pode ser pulada e não reaparece ao recarregar', async ({ page }) => {
+  let releaseImage;
+  await page.route('**/assets/hero.webp', async route => {
+    await new Promise(resolve => { releaseImage = resolve; });
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#launch-screen')).toBeVisible();
+  await page.getByRole('button', { name: /Pular abertura/ }).click();
+  await expect(page.locator('#launch-screen')).toBeHidden();
+  expect(await page.getByRole('heading', { name: /Uma aventura/ }).isVisible()).toBe(true);
+  releaseImage();
+  await page.unroute('**/assets/hero.webp');
+  await page.reload();
+  await expect(page.locator('#launch-screen')).toBeHidden();
+});
+
+test('capa acompanha a rolagem sem alargar a tela', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const skip = page.getByRole('button', { name: /Pular abertura/ });
+  if (await skip.isVisible()) await skip.click();
+  await page.evaluate(() => window.scrollTo({ top: 360, behavior: 'instant' }));
+  await expect.poll(() => page.locator('.hero').evaluate(element => element.style.getPropertyValue('--hero-travel'))).not.toBe('0.0px');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await expect(page.locator('.intro-title')).toBeVisible();
 });
