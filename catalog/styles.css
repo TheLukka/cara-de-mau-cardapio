@@ -99,6 +99,8 @@ a{color:inherit}
 .favorite-button:hover{border-color:var(--wine);background:#f5ecdf}
 .favorite-button[aria-pressed="true"]{background:#f3e4ca;border-color:#b99565}
 .favorite-symbol{font-size:1.3rem;line-height:1}
+.empty-state:not([hidden]),.category-note:not([hidden]){animation:content-arrive .22s cubic-bezier(.2,.7,.2,1) both}
+@keyframes content-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .empty-state{text-align:center;padding:66px 20px 72px;background:var(--white);border:1px solid var(--line)}
 .empty-state[hidden]{display:none}
 .empty-state>span{font-size:2rem;color:#a87645}

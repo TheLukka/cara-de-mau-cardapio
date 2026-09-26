@@ -25,6 +25,12 @@
       const wasShowingFavorites = state.category === 'favorites';
       render();
       document.getElementById('favorite-announcement').textContent = `${pizza.name} ${saved ? 'salvo nos favoritos' : 'removido dos favoritos'}.`;
+      if (button.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        button.querySelector('.favorite-symbol').animate(
+          [{transform:'scale(.9)',opacity:.7},{transform:'scale(1)',opacity:1}],
+          {duration:saved ? 190 : 120,easing:'cubic-bezier(.2,.7,.2,1)'}
+        );
+      }
       if (wasShowingFavorites && !saved) {
         (grid.querySelector('.pizza-card:not([hidden]) .favorite-button') || document.querySelector('[data-category="favorites"]')).focus();
       }

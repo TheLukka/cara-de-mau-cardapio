@@ -39,6 +39,8 @@ Abra `http://127.0.0.1:4173`. O comando `dev` reconstrói `vercel-dist/` e serve
 
 Não edite arquivos gerados em `vercel-dist/` ou `dist/`. O build da Vercel contém uma única página e assets; URLs antigas como `/login`, `/mesas` e `/cozinha` não fazem parte dele.
 
+O movimento é restrito ao retorno visual de favoritos e estados vazios, desativado quando o aparelho prefere menos animação. A busca e os filtros são imediatos. Como o catálogo de texto é local e síncrono, não existe carregamento remoto a justificar skeleton ou barra de progresso; a foto principal carrega com prioridade e o logotipo do rodapé usa carregamento tardio.
+
 ## Conteúdo e origem
 
 Os nomes, descrições tradicionais e ingredientes dos 120 sabores foram preservados do site fornecido por Lukka, [cara-de-mau-cardapio.vercel.app](https://cara-de-mau-cardapio.vercel.app/) (consultado em 19/09/2026). O [cardápio oficial de referência](https://sabores.carademau.com.br/) é indicado no rodapé. Ainda não houve auditoria completa entre esses registros e a disponibilidade atual; confirme com a equipe.

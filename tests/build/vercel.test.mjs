@@ -41,6 +41,9 @@ test('a página publicada referencia somente assets locais existentes', async ()
   assert.match(html, /Favoritos/);
   assert.match(html, /não são pedidos/);
   assert.match(await read('favorites.js'), /cara-de-mau:catalog-favorites:v1/);
+  assert.match(html, /loading="lazy"/);
+  assert.match(html, /fetchpriority="high"/);
+  assert.match(await read('styles.css'), /prefers-reduced-motion:reduce/);
 });
 
 test('servidor local serve cardápio e assets, mas não rotas de pedidos', async t => {
