@@ -6,18 +6,21 @@ O GitHub é a fonte principal do código. A integração Git da Vercel já gera 
 
 | Etapa | Resultado esperado |
 | --- | --- |
-| Você descreve uma tarefa | Objetivo e critério de aceitação claros |
-| Agente cria uma branch | Alterações isoladas da `main` |
+| Você descreve uma tarefa | Correção, melhoria ou nova função com objetivo claro |
+| Agente localiza ou cria uma Issue | Escopo, critérios de aceitação e número para acompanhamento; sem duplicatas |
+| Agente cria uma branch | Alterações isoladas da `main`, com o número da Issue no nome |
 | Agente implementa e testa | `npm run verify` aprovado e limitações registradas |
-| Agente envia a branch e abre um PR | Código disponível para revisão no GitHub |
-| Vercel cria o preview | Link para testar antes de mudar o endereço principal |
+| Agente envia a branch e abre um PR | Issue citada no corpo (`Closes #N` ou `Refs #N`), mudança e testes explicados |
+| Vercel cria o Preview | Link do commit mais recente para testar antes de mudar o endereço principal |
 | Você aprova o merge | Atualização da branch de produção e novo deploy |
 
 O primeiro preview automático foi validado a partir de uma atualização de `chore/github-agent-workflow`. A Vercel acompanha a `main` para produção e as outras branches para Preview. Em cada PR, confirme os checks do commit mais recente e abra o endereço indicado pela Vercel antes de aprovar o merge.
 
+Abra ou reutilize uma Issue **antes de editar**. Uma tarefa independente recebe sua própria Issue, branch e PR; atualize o escopo da Issue se o trabalho mudar. Use `Closes #N` somente quando todos os critérios estiverem concluídos: o GitHub a encerrará após o merge na branch principal. Para entregas parciais, use `Refs #N` e mantenha a Issue aberta. A referência deve estar na descrição do PR, não apenas no título ou na mensagem do commit. Não crie Issues para ideias ainda não definidas.
+
 ## Exemplo de tarefa
 
-> Leia o AGENTS.md. Em uma nova branch, melhore a tela de seleção de fatias no tablet. Preserve as regras e os avisos de demonstração. Execute npm run verify, confira a interface e abra um PR com o preview. Não faça merge nem atualize a produção sem minha aprovação.
+> Leia o AGENTS.md. Crie ou encontre uma Issue para melhorar a tela de seleção de fatias no tablet. Em uma branch com o número da Issue, preserve as regras e os avisos de demonstração. Execute npm run verify, confira a interface e abra um PR citando a Issue e o Preview. Não faça merge nem atualize a produção sem minha aprovação.
 
 Não é necessário pedir uma linguagem ou um framework para cada tarefa. Descreva o comportamento desejado, envie uma captura se ajudar e informe o que não deve mudar. O agente deve usar o repositório atual, não reconstruí-lo a partir do histórico da conversa.
 

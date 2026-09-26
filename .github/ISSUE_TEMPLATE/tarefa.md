@@ -1,12 +1,18 @@
 ---
 name: Tarefa para o agente
-about: Descrever uma melhoria ou correção com critério de aceitação
+about: Descrever uma correção, melhoria ou nova função com critérios de aceitação
 title: ""
 labels: ""
 assignees: ""
 ---
 
-## Objetivo
+## Tipo de tarefa
+
+- [ ] Correção
+- [ ] Melhoria
+- [ ] Nova função
+
+## Objetivo ou problema atual
 
 ## Tela ou fluxo afetado
 
@@ -22,4 +28,4 @@ Não conectar pedidos reais, impressoras nem mudar arquitetura sem autorização
 
 ## Entrega esperada
 
-Branch, testes, PR para revisão e preview da Vercel quando a integração estiver disponível. Não fazer merge automaticamente.
+Branch com o número desta Issue, testes e PR que cite `Closes #N` (conclusão completa) ou `Refs #N` (entrega parcial), substituindo `N` pelo número real. Incluir o Preview da Vercel para revisão. Não fazer merge automaticamente.

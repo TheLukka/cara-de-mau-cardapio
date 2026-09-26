@@ -4,9 +4,17 @@
 
 - Leia `README.md`, `docs/FLUXO-AGENTE.md` e `VERCEL-TI.md`.
 - Confira branch, remotes e `git status`. Preserve mudanças do usuário.
-- Trabalhe em uma branch `feat/…`, `fix/…` ou `chore/…`, com uma tarefa por PR.
+- Antes de editar para uma correção, melhoria ou nova função, encontre a Issue correspondente no GitHub ou crie uma. Não duplique Issues existentes. Registre tipo, objetivo, escopo e critérios de aceitação.
+- Trabalhe em uma branch `feat/<número>-…`, `fix/<número>-…` ou `chore/<número>-…` ligada à Issue, com uma tarefa por PR. Parta da `main` atualizada para tarefas futuras.
 - GitHub é o destino principal desejado. Confira em `docs/MIGRACAO-GITHUB.md` se a migração já foi concluída; não anuncie conexão, push, preview ou publicação sem evidência.
 - Não force pushes, não reescreva histórico e não apague a hospedagem anterior.
+
+## Issue, PR e deploy
+
+- Para toda tarefa concreta de correção, melhoria ou nova função, use o fluxo **Issue → branch → alteração → verificação → PR → Preview → revisão → merge autorizado**. Atualize a Issue se o escopo mudar. Tarefas independentes exigem Issues e PRs separados; não abra Issues fictícias para trabalho ainda indefinido.
+- A descrição de todo PR deve mencionar sua Issue com `Closes #N` quando o PR concluir todos os critérios ou `Refs #N` quando entregar somente uma parte. Substitua `N` pelo número real e mantenha o vínculo no corpo do PR, não apenas no título ou no commit.
+- No PR, explique o problema, a mudança e o resultado esperado; registre testes, limitações e a URL do Preview da Vercel gerado para o commit mais recente. Confira o check `verify` e o status da Vercel antes de pedir revisão. Se algum deles não estiver disponível, informe isso com precisão.
+- Use PRs para revisar e controlar deploys: pushes na branch geram Preview; o merge na `main` pode publicar a versão de produção. Não faça merge nem promova produção sem pedido explícito de Lukka.
 
 ## O que este projeto é
 
