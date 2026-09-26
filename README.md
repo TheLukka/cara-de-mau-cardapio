@@ -1,6 +1,6 @@
 # Cara de Mau · Cardápio de sabores
 
-Cardápio visual responsivo com 120 sabores, busca por nome e ingrediente e filtros por categoria. O alvo da Vercel é **somente consulta**: não há pedido, seleção de fatias, login, mesas, cozinha, banco ou impressão. Ingredientes e disponibilidade devem ser confirmados com a equipe.
+Cardápio visual responsivo com 120 sabores, busca por nome e ingrediente, filtros por categoria e favoritos salvos no próprio navegador. O alvo da Vercel é **somente consulta**: favoritos não são pedidos; não há seleção de fatias, login, mesas, cozinha, banco ou impressão. Os favoritos não sincronizam entre aparelhos e podem desaparecer ao limpar os dados do navegador. Ingredientes e disponibilidade devem ser confirmados com a equipe.
 
 O protótipo antigo de pedidos permanece no repositório para estudo, sem ser enviado no build da Vercel. O fluxo de pedidos não foi aprovado para uso operacional no rodízio.
 
@@ -30,7 +30,7 @@ Abra `http://127.0.0.1:4173`. O comando `dev` reconstrói `vercel-dist/` e serve
 
 | Caminho | Função |
 | --- | --- |
-| `catalog/index.html`, `catalog/styles.css`, `catalog/app.js` | Interface visual servida na Vercel |
+| `catalog/index.html`, `catalog/styles.css`, `catalog/app.js`, `catalog/favorites.js` | Interface visual e armazenamento local dos favoritos |
 | `public/menu.js` | Nomes, descrições, ingredientes e categorias dos 120 sabores |
 | `public/assets/` | Logotipo, fotografia e fontes locais |
 | `scripts/build-vercel.mjs` | Copia somente os arquivos do cardápio para `vercel-dist/` |

@@ -59,6 +59,8 @@ a{color:inherit}
 .category:hover{border-color:#a8866d;background:#f5eee0}
 .category.active{background:var(--wine);border-color:var(--wine);color:#fffaf0}
 .category.active span{opacity:1;color:#f4d8af}
+.favorite-category{color:var(--wine)}
+.favorites-help{margin:11px 2px 0;font-size:.83rem;line-height:1.5;color:#695948}
 .filter-inputs{display:flex;gap:12px}
 .search-box,.meat-box{min-height:52px;border:1px solid #d5c8b4;display:flex;align-items:center;background:#fffdf8;color:#75685a}
 .search-box{flex:1;min-width:0;padding:0 15px;gap:12px}
@@ -92,7 +94,11 @@ a{color:inherit}
 .card-subtitle{font-size:.9rem;line-height:1.5;font-weight:700;color:#9a693c;margin:0 0 12px}
 .card-ingredients{font-size:.94rem;line-height:1.65;color:#5f564e;margin:0;overflow-wrap:anywhere}
 .card-end{margin:0 22px;padding:13px 0 15px;border-top:1px solid #e4dac9;display:flex;align-items:center;gap:9px;color:#a38b70;font-size:.59rem;letter-spacing:.13em;font-weight:700}
-.card-end span:first-child{font-size:.88rem;color:#a87b44}
+.card-signature{color:#a87b44}
+.favorite-button{margin-left:auto;min-height:44px;min-width:110px;display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid #c9ad85;background:#fffaf1;color:var(--wine);padding:8px 11px;letter-spacing:normal;font-size:.78rem;font-weight:700;transition:background .18s,border-color .18s,color .18s}
+.favorite-button:hover{border-color:var(--wine);background:#f5ecdf}
+.favorite-button[aria-pressed="true"]{background:#f3e4ca;border-color:#b99565}
+.favorite-symbol{font-size:1.3rem;line-height:1}
 .empty-state{text-align:center;padding:66px 20px 72px;background:var(--white);border:1px solid var(--line)}
 .empty-state[hidden]{display:none}
 .empty-state>span{font-size:2rem;color:#a87645}
@@ -150,6 +156,7 @@ a{color:inherit}
   .section-side{margin-top:8px;font-size:.8rem}
   .filter-panel{padding:14px;gap:14px}
   .category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .favorite-category{grid-column:1/-1}
   .category{justify-content:space-between;min-width:0;min-height:48px;padding:9px 11px;font-size:.84rem;gap:5px}
   .filter-inputs{display:block}
   .search-box{min-height:50px}
@@ -162,6 +169,7 @@ a{color:inherit}
   .card-body h3{font-size:1.26rem}
   .card-ingredients{font-size:.94rem;line-height:1.6}
   .card-end{margin-inline:18px}
+  .card-signature{font-size:.56rem}
   .menu-note{margin-top:24px;padding:19px 17px;gap:10px}
   .footer-inner{display:block;padding-block:31px 38px}
   .footer-brand{margin-bottom:19px}

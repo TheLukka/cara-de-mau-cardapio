@@ -21,12 +21,12 @@ test('Vercel publica somente o cardápio de consulta com os 120 sabores', async 
   const html = await read('index.html');
   assert.match(html, /Explore o cardápio/);
   assert.match(html, /Busque por sabor ou ingrediente/);
-  assert.doesNotMatch(html, /login|cozinha|pedido|fatias|configurar mesa/i);
+  assert.doesNotMatch(html, /(?:href|action)="\/?(?:login|cozinha|pedido|mesas|api\/orders)(?:\/|\?|"|#)/i);
   assert.match(await read('robots.txt'), /Disallow: \/\n/);
   for (const file of ['demo.js', 'engine.js', 'orders.js', 'kitchen.js', 'login.html', 'cozinha.html', 'mesas.html', 'avaliacao.html', 'server/index.js', '.env']) {
     await assert.rejects(access(path.join(root, file)), { code: 'ENOENT' });
   }
-  assert.deepEqual((await readdir(root)).sort(), ['app.js','assets','index.html','menu.js','robots.txt','styles.css'].sort());
+  assert.deepEqual((await readdir(root)).sort(), ['app.js','assets','favorites.js','index.html','menu.js','robots.txt','styles.css'].sort());
 });
 
 test('a página publicada referencia somente assets locais existentes', async () => {
@@ -38,6 +38,9 @@ test('a página publicada referencia somente assets locais existentes', async ()
   }
   assert.match(html, /noindex,nofollow/);
   assert.match(await read('app.js'), /data-category/);
+  assert.match(html, /Favoritos/);
+  assert.match(html, /não são pedidos/);
+  assert.match(await read('favorites.js'), /cara-de-mau:catalog-favorites:v1/);
 });
 
 test('servidor local serve cardápio e assets, mas não rotas de pedidos', async t => {

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script src="menu.js" defer></script>
+  <script src="favorites.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -62,6 +63,7 @@
             <button class="category" type="button" data-category="carne" aria-pressed="false">Com carne <span>57</span></button>
             <button class="category" type="button" data-category="veg" aria-pressed="false">Sem carne <span>28</span></button>
             <button class="category" type="button" data-category="doce" aria-pressed="false">Doces <span>35</span></button>
+            <button class="category favorite-category" type="button" data-category="favorites" aria-pressed="false">★ Favoritos <span id="favorite-count">0</span></button>
           </div>
           <div class="filter-inputs">
             <label class="search-box" for="search">
@@ -82,11 +84,13 @@
             </label>
           </div>
         </div>
+        <p class="favorites-help" id="favorites-help">Favoritos são salvos neste aparelho para consulta. Eles não são pedidos.</p>
         <div class="results-line">
           <div><span class="results-ornament" aria-hidden="true">✦</span><span id="results-count" aria-live="polite">120 sabores encontrados</span></div>
           <button type="button" id="reset-filters" hidden>Limpar filtros <span aria-hidden="true">×</span></button>
         </div>
         <p class="category-note" id="category-note" hidden>As opções sem carne levam queijo e não são veganas.</p>
+        <p class="sr-only" id="favorite-announcement" role="status" aria-live="polite"></p>
         <div class="pizza-grid" id="pizza-grid"></div>
         <div class="empty-state" id="empty-state" hidden>
           <span aria-hidden="true">✦</span>
