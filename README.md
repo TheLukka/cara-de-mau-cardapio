@@ -26,6 +26,10 @@ Abra `http://127.0.0.1:4173`. O comando `dev` reconstrói `vercel-dist/` e serve
 
 `npm run verify` confere sintaxe, executa testes dos protótipos preservados e verifica o build estático do cardápio. O GitHub Actions também executa esses checks nos PRs.
 
+`npm run verify` inclui Biome nos fontes do cardápio, Knip para código/dependências não usados, testes unitários e de integração e um contrato que impede rotas de pedido no build estático. `npm run test:e2e` executa Playwright em desktop e celular; no CI ele instala Chromium e roda em outro job. `npm run test:coverage` gera relatório LCOV dos testes de favoritos. O envio opcional ao Codecov só é ativado se o responsável configurar `CODECOV_TOKEN` para este repositório privado; não há envio atualmente confirmado. `commitlint` verifica as mensagens dos commits novos em PRs.
+
+O pacote público `arch-contract` atende projetos TypeScript, mas o cardápio usa JavaScript; aqui o contrato é um teste do artefato publicado. `npm run test:mutation` roda Stryker nos favoritos sob demanda (mais demorado que o check de cada PR). As quatro plataformas de observabilidade não foram instaladas sem definição de provedor, privacidade e autorização do TI (Issue #8).
+
 ## Onde editar
 
 | Caminho | Função |

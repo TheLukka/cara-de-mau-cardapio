@@ -13,12 +13,12 @@
   const searchText = new Map(MENU.map(p => [p.id, normalize([p.name,p.translation,p.ingredients].join(' '))]));
   const cards = new Map();
   const favoriteButtons = new Map();
-  const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
   for (const pizza of MENU) {
     const card = document.createElement('article');
     card.className = `pizza-card ${pizza.category}`;
-    card.innerHTML = `<div class="card-top"><span class="card-type">${categories[pizza.category]}</span><span class="card-number">Nº ${String(pizza.id).padStart(3,'0')}</span></div><div class="card-body"><h3>${escape(pizza.name)}</h3><p class="card-subtitle">${escape(pizza.translation)}</p><p class="card-ingredients">${escape(pizza.ingredients)}</p></div><div class="card-end"><span class="card-signature" aria-hidden="true">✦ CARÁTER PIRATA</span><button class="favorite-button" type="button" aria-pressed="false"><span class="favorite-symbol" aria-hidden="true">☆</span><span class="favorite-label">Guardar</span></button></div>`;
+    card.innerHTML = `<div class="card-top"><span class="card-type">${categories[pizza.category]}</span><span class="card-number">Nº ${String(pizza.id).padStart(3,'0')}</span></div><div class="card-body"><h3>${escapeHTML(pizza.name)}</h3><p class="card-subtitle">${escapeHTML(pizza.translation)}</p><p class="card-ingredients">${escapeHTML(pizza.ingredients)}</p></div><div class="card-end"><span class="card-signature" aria-hidden="true">✦ CARÁTER PIRATA</span><button class="favorite-button" type="button" aria-pressed="false"><span class="favorite-symbol" aria-hidden="true">☆</span><span class="favorite-label">Guardar</span></button></div>`;
     const button = card.querySelector('.favorite-button');
     button.addEventListener('click',() => {
       const saved = favorites.toggle(pizza.id);
@@ -84,11 +84,13 @@
     search.value = '';
     render();
   }
-  document.querySelectorAll('[data-category]').forEach(button => button.addEventListener('click',() => {
-    state.category = button.dataset.category;
-    if (state.category !== 'carne') state.meat = '';
-    render();
-  }));
+  document.querySelectorAll('[data-category]').forEach(button => {
+    button.addEventListener('click',() => {
+      state.category = button.dataset.category;
+      if (state.category !== 'carne') state.meat = '';
+      render();
+    });
+  });
   search.addEventListener('input',() => { state.query = search.value; render(); });
   meat.addEventListener('change',() => { state.meat = meat.value; render(); });
   document.getElementById('reset-filters').addEventListener('click',reset);
