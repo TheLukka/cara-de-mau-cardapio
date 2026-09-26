@@ -1,72 +1,27 @@
-# Cara de Mau — demonstração para avaliação do TI
+# Cara de Mau — publicação do cardápio visual
 
-## Objetivo e limite da entrega
+## Objetivo atual
 
-Avaliar uma interface que organize solicitações de repetição de sabores sem transformar o rodízio em uma fila livre de pedidos à la carte. A aplicação publicada na Vercel por este alvo é uma **demonstração estática com dados locais no navegador**. Ela não é uma migração operacional do sistema com Worker/D1.
+Apresentar os sabores do Cara de Mau em um cardápio de consulta legível no celular, tablet e computador. Busca e filtros apenas ajudam a encontrar sabores. **O site não recebe pedidos**, não identifica mesas, não dá acesso à cozinha e não aciona impressoras.
 
-Os perfis são simulados, os pedidos não são transmitidos entre aparelhos e não existe impressão automática. A faixa permanente informa essas limitações. Use somente dados fictícios no cadastro demonstrativo.
+A proposta anterior de solicitações por fatias não avançou para validação operacional. O código do protótipo foi preservado para referência, mas `npm run build:vercel` publica somente `catalog/`, `public/menu.js` e `public/assets/`.
 
-O alvo anterior do Sites continua separado: `npm run build` gera o Worker com D1 e login ChatGPT. O novo alvo `npm run build:vercel` reaproveita a interface e gera somente a demonstração em `vercel-dist/`. Nunca remova a faixa de demonstração para usá-la no atendimento.
+## Vercel e GitHub
 
-## Publicar na Vercel
+- Projeto Vercel existente: `cara-de-mau-rodizio-demo` no espaço `edulukauu-5012`. Reutilizar esse projeto, sem mexer no cardápio original.
+- Repositório privado: `TheLukka/cara-de-mau-cardapio`; a integração Git cria Previews das branches.
+- `main` é a branch de produção. A nova interface chega primeiro ao Preview da Issue #3; só após revisão e autorização deve haver merge.
+- `vercel.json` usa Node.js 24, `npm ci`, `npm run build:vercel` e saída `vercel-dist/`. O site estático não exige variáveis de ambiente nem banco.
+- `X-Robots-Tag` e `robots.txt` pedem que mecanismos de busca não indexem esta versão. Isso não é autenticação.
 
-O projeto demonstrativo já foi publicado por upload em https://cara-de-mau-rodizio-demo.vercel.app/ . Para a migração Git, **reutilize `cara-de-mau-rodizio-demo` no espaço `edulukauu-5012`**, sem substituir o cardápio original ou criar outro endereço desnecessariamente. O estado da conexão está em `docs/MIGRACAO-GITHUB.md`.
+Não publique `npm run build` na Vercel: esse comando pertence ao protótipo Worker/D1 anterior. Não adicione uma segunda automação de deploy com token; GitHub Actions executa os testes, e a integração Git nativa gera o Preview.
 
-O `vercel.json` da raiz já define framework sem preset, comando `npm run build:vercel`, saída `vercel-dist` e URLs sem extensão HTML. Não exige variáveis de ambiente nem banco para esta simulação.
+## Como revisar o cardápio
 
-No computador autenticado na conta Vercel, a partir da raiz do projeto:
+1. Abra o Preview do commit mais recente indicado no PR.
+2. Confira a leitura no celular e no tablet, além do computador.
+3. Procure um sabor pelo nome e outro pelo ingrediente; filtre as categorias e confira os 120 registros.
+4. Confirme que não há links de login, botão de pedir, configuração de mesa, painel de cozinha ou impressão.
+5. Compare os ingredientes de uma amostra com o cardápio do restaurante antes de compartilhar amplamente. A lista preserva o conteúdo fornecido anteriormente e pode não refletir mudanças recentes.
 
-```bash
-npm ci
-npm run build:vercel
-npx vercel
-```
-
-Vincule ao projeto demonstrativo existente `cara-de-mau-rodizio-demo`, preservando o site original. O comando retorna o endereço da prévia. Para publicar no endereço de produção desse projeto demonstrativo, somente depois de revisar e receber autorização:
-
-```bash
-npx vercel --prod
-```
-
-Também é possível importar este código por um repositório Git conectado à Vercel, usando a raiz do projeto. A publicação depende de autenticação na conta Vercel. Não cole tokens em arquivos do projeto nem no código do navegador.
-
-No novo fluxo, prefira a integração Git nativa para os deploys e GitHub Actions somente para os testes. Branches de trabalho geram previews; a `main` é a branch de produção. Não faça merge automaticamente. `vercel.json` não conecta as contas sozinho.
-
-Referências oficiais: [configuração do projeto](https://vercel.com/docs/project-configuration) e [publicação pela CLI](https://vercel.com/docs/cli/deploy).
-
-## Roteiro de apresentação
-
-1. Abra `/avaliacao` para ver o problema, o piloto sugerido e as limitações.
-2. Em `/login`, escolha o perfil de configuração e vincule a mesa 82.
-3. No cardápio, solicite alguns sabores, com no máximo 3 sabores e 6 fatias nos valores iniciais.
-4. Tente enviar outra solicitação para a mesma mesa enquanto a primeira está em andamento: ela será bloqueada na simulação.
-5. Escolha o perfil da cozinha no mesmo navegador. A solicitação aparece como **Aguardando avaliação**. Não começa a ser preparada automaticamente.
-6. Pause novas solicitações e teste o bloqueio no cardápio. Depois, reabra.
-7. Autorize e inicie o preparo. Só então aparece a impressão manual de teste.
-8. Conclua a solicitação ou cancele-a. A mesa poderá solicitar novamente.
-9. No perfil de administrador, ajuste os limites demonstrativos.
-
-Os valores iniciais são hipóteses para avaliação, não regras aprovadas nem estimativas de capacidade. Alterar ou apagar dados do navegador contorna qualquer controle desta simulação; a segurança real pertence ao backend de um futuro piloto.
-
-## Recomendação para validação operacional
-
-Começar com o próprio pirata registrando as solicitações em poucas mesas. Isso preserva a coleta e a seleção que já existem, enquanto se avalia a troca do papel pela fila digital. A autorização do salão e da cozinha ainda é necessária.
-
-Comparar com o processo atual: solicitações por mesa, tempo do pirata na coleta, espera do cliente, volume não atendido, desperdício e impacto na circulação normal das pizzas. A solução só faz sentido se melhorar o processo sem prejudicar o rodízio. Limites de quantidade não garantem capacidade suficiente no forno.
-
-## Antes de qualquer uso real
-
-- Adaptar as rotas do Worker a Vercel Functions ou a outro backend escolhido pelo TI.
-- Escolher banco remoto durável e compartilhado; não usar memória de função ou armazenamento do navegador como fila real.
-- Substituir o login específico do Sites por autenticação compatível com a infraestrutura escolhida, mantendo autorização no servidor.
-- Vincular e revogar tablets com identidade de mesa controlada pela equipe.
-- Aplicar limites, pausa, autorização e prevenção de duplicidade de maneira atômica no servidor.
-- Definir horários, sabores disponíveis, regras de entrega, recusas e eventuais intervalos com a cozinha.
-- Integrar a impressão com o computador local, com confirmação, falhas, reimpressão identificada e recuperação de conexão.
-- Validar compatibilidade com Qeops e com os bloqueios atuais dos tablets.
-
-## Validação realizada
-
-Os três testes em `tests/demo.test.mjs` cobrem limite de sabores/fatias, bloqueio por mesa, pausa, confirmação repetida, autorização manual, transições e separação dos perfis simulados. Um teste de integração em DOM simulado percorreu as telas e confirmou a preservação dos 120 sabores e a impressão somente após autorizar. Após a publicação, o cardápio também foi inspecionado no navegador e uma solicitação da mesa 82 foi conferida na fila de avaliação. Não houve teste físico com impressora nem validação de carga.
-
-A organização para GitHub adiciona `tests/build/vercel.test.mjs`, com testes do artefato, referências locais, rotas sem extensão e isolamento do servidor de demonstração. Execute `npm run verify` antes de abrir um PR. Isso não substitui a verificação visual das mudanças futuras.
+Se o projeto de pedidos voltar à pauta, abra uma Issue própria. Antes de qualquer piloto, o salão, a cozinha e o TI precisariam aprovar regras de capacidade, operação do rodízio, autenticação, banco compartilhado e integração com tablets e impressoras. Os limites simulados no código anterior não validam essa operação.

@@ -16,7 +16,7 @@ async function collect(directory) {
   return files;
 }
 
-const files = (await Promise.all(['public', 'demo', 'server', 'scripts', 'tests'].map(collect))).flat();
+const files = (await Promise.all(['catalog', 'public', 'demo', 'server', 'scripts', 'tests'].map(collect))).flat();
 for (const file of files) {
   const result = spawnSync(process.execPath, ['--check', file], { stdio: 'inherit' });
   if (result.error) throw result.error;

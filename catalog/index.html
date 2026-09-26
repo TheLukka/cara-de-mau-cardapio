@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1114">
+  <meta name="description" content="Explore os 120 sabores de pizza do Cara de Mau. Encontre seus favoritos por nome, ingrediente ou categoria.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Cardápio de sabores · Cara de Mau</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="menu.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#sabores">Pular para os sabores</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Cara de Mau, voltar ao início">
+        <img src="assets/logo.svg" width="152" height="65" alt="Cara de Mau">
+      </a>
+      <span class="header-label">O CARDÁPIO DA TRIPULAÇÃO</span>
+      <a class="header-link" href="#sabores">Explorar sabores <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo" aria-hidden="true"><img src="assets/hero.webp" width="946" height="775" alt="" fetchpriority="high"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="overline"><span class="overline-mark">✦</span> Bem-vindo a bordo</p>
+          <h1 id="hero-title">Uma aventura<br>em cada <em>sabor.</em></h1>
+          <p class="hero-lead">Do primeiro pedaço ao último tesouro: navegue pelo cardápio e descubra o que vem por aí no rodízio.</p>
+          <a class="hero-cta" href="#sabores">Conhecer os sabores <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-side"><span>PORTO CARA DE MAU</span><span>GRAMADO · RS</span></div>
+      </div>
+      <div class="hero-rule" aria-hidden="true"></div>
+    </section>
+
+    <section class="intro" aria-label="Sobre o cardápio">
+      <div class="container intro-inner">
+        <div class="intro-title"><span class="small-star" aria-hidden="true">✦</span><p>O MAPA DOS SABORES</p><strong>O tesouro está<br>à mesa.</strong></div>
+        <p class="intro-copy">Passeie pelos sabores salgados e doces do Cara de Mau. Use a busca para encontrar aquele que chamou sua atenção e confirme ingredientes e disponibilidade com a tripulação.</p>
+        <div class="intro-stat"><strong>120</strong><span>sabores<br>para descobrir</span></div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="sabores" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">ESCOLHA SUA ROTA</p><h2 id="menu-heading">Explore o cardápio<span class="heading-dot">.</span></h2></div>
+          <p class="section-side">85 sabores salgados <span aria-hidden="true">✦</span> 35 doces</p>
+        </div>
+
+        <div class="filter-panel">
+          <div class="category-list" role="group" aria-label="Categoria de sabores">
+            <button class="category active" type="button" data-category="all" aria-pressed="true">Todos <span>120</span></button>
+            <button class="category" type="button" data-category="carne" aria-pressed="false">Com carne <span>57</span></button>
+            <button class="category" type="button" data-category="veg" aria-pressed="false">Sem carne <span>28</span></button>
+            <button class="category" type="button" data-category="doce" aria-pressed="false">Doces <span>35</span></button>
+          </div>
+          <div class="filter-inputs">
+            <label class="search-box" for="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+              <span class="sr-only">Buscar por sabor ou ingrediente</span>
+              <input id="search" type="search" placeholder="Busque por sabor ou ingrediente" autocomplete="off">
+            </label>
+            <label class="meat-box" for="meat">
+              <span class="sr-only">Filtrar por tipo de carne</span>
+              <select id="meat">
+                <option value="">Todos os tipos de carne</option>
+                <option value="frango">Frango e aves</option>
+                <option value="bovino">Carne bovina</option>
+                <option value="suino">Suína e embutidos</option>
+                <option value="peixe">Peixe e frutos do mar</option>
+                <option value="ovino">Cordeiro</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="results-line">
+          <div><span class="results-ornament" aria-hidden="true">✦</span><span id="results-count" aria-live="polite">120 sabores encontrados</span></div>
+          <button type="button" id="reset-filters" hidden>Limpar filtros <span aria-hidden="true">×</span></button>
+        </div>
+        <p class="category-note" id="category-note" hidden>As opções sem carne levam queijo e não são veganas.</p>
+        <div class="pizza-grid" id="pizza-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">✦</span>
+          <h3>Nenhum tesouro à vista</h3>
+          <p>Experimente outro nome ou ingrediente para continuar a viagem.</p>
+          <button type="button" id="empty-reset">Ver todos os sabores</button>
+        </div>
+        <noscript><p class="noscript">Ative o JavaScript para navegar pelos sabores ou consulte o <a href="https://sabores.carademau.com.br/">cardápio de origem</a>.</p></noscript>
+        <aside class="menu-note" aria-label="Informações importantes">
+          <span class="note-symbol" aria-hidden="true">✦</span>
+          <div><h3>Uma dica da tripulação</h3><p>Ingredientes e disponibilidade podem mudar. Confirme as informações com a equipe antes de consumir, especialmente se tiver restrições alimentares.</p></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><img src="assets/logo.svg" width="130" height="56" alt="Cara de Mau"><span>GRAMADO · RS</span></div>
+      <p>O cardápio é para consulta. Para pedir ou tirar dúvidas, converse com a tripulação.</p>
+      <a href="https://sabores.carademau.com.br/" target="_blank" rel="noopener noreferrer">Cardápio de origem <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 ## Como vamos trabalhar
 
-O GitHub é a fonte principal do código. A integração Git da Vercel já gera previews da **demonstração**; consulte `MIGRACAO-GITHUB.md` para saber o que foi validado. Um merge aprovado na `main` pode atualizar a versão pública. Não é necessário refazer o cardápio nem contratar outro serviço para organizar o código.
+O GitHub é a fonte principal do código. A integração Git da Vercel gera previews do **cardápio visual**; consulte `MIGRACAO-GITHUB.md` para saber o que foi validado. Um merge aprovado na `main` pode atualizar a versão pública.
 
 | Etapa | Resultado esperado |
 | --- | --- |
@@ -20,7 +20,7 @@ Abra ou reutilize uma Issue **antes de editar**. Uma tarefa independente recebe 
 
 ## Exemplo de tarefa
 
-> Leia o AGENTS.md. Crie ou encontre uma Issue para melhorar a tela de seleção de fatias no tablet. Em uma branch com o número da Issue, preserve as regras e os avisos de demonstração. Execute npm run verify, confira a interface e abra um PR citando a Issue e o Preview. Não faça merge nem atualize a produção sem minha aprovação.
+> Leia o AGENTS.md. Crie ou encontre uma Issue para melhorar a busca do cardápio no celular. Em uma branch com o número da Issue, preserve os 120 sabores e a consulta sem pedidos. Execute npm run verify, confira a interface e abra um PR citando a Issue e o Preview. Não faça merge nem atualize a produção sem minha aprovação.
 
 Não é necessário pedir uma linguagem ou um framework para cada tarefa. Descreva o comportamento desejado, envie uma captura se ajudar e informe o que não deve mudar. O agente deve usar o repositório atual, não reconstruí-lo a partir do histórico da conversa.
 
@@ -34,9 +34,9 @@ npm run verify
 npm run dev
 ```
 
-Abra `http://127.0.0.1:4173`. Esse comando serve a demonstração com as mesmas rotas sem `.html`. Após editar arquivos, pare o servidor e execute `npm run dev` novamente para refazer o build.
+Abra `http://127.0.0.1:4173`. Esse comando serve somente o cardápio de consulta. Após editar arquivos, pare o servidor e execute `npm run dev` novamente para refazer o build.
 
-`npm test` reconstrói o Worker antes dos testes de banco. Os testes usam SQLite em memória, não o banco do restaurante. `npm run test:build` reconstrói e verifica a saída estática da Vercel e o servidor local.
+`npm test` reconstrói o Worker antigo antes dos testes de banco. Os testes usam SQLite em memória, não o banco do restaurante. `npm run test:build` reconstrói e verifica o cardápio estático da Vercel e o servidor local.
 
 ## O que configurar no ambiente do agente
 
@@ -44,7 +44,7 @@ Abra `http://127.0.0.1:4173`. Esse comando serve a demonstração com as mesmas 
 - Node.js 24 e comando de instalação `npm ci`.
 - Comando de verificação `npm run verify`.
 - Acesso somente ao repositório necessário; não entregar senha ou token no chat.
-- Nenhum segredo de produção é necessário para a demonstração.
+- Nenhum segredo de produção é necessário para o cardápio.
 
 GitHub conectado à conversa, acesso do agente ao repositório e Vercel conectada ao GitHub são permissões diferentes. Uma conexão não substitui automaticamente as outras.
 
@@ -58,6 +58,6 @@ GitHub conectado à conversa, acesso do agente ao repositório e Vercel conectad
 
 ## Ainda não é um sistema operacional
 
-Organizar código e previews não cria banco compartilhado, autenticação real ou impressão automática. O piloto continua dependendo de aprovação do salão/cozinha, definição de capacidade e integração feita com o TI. Os limites da simulação não provam que a equipe conseguirá atender a demanda.
+O cardápio publicado não recebe solicitações. Os protótipos de pedidos permanecem no código para eventual estudo, sem aprovação operacional para uso no rodízio. Qualquer piloto futuro exigiria nova decisão do salão e da cozinha, definição de capacidade e integração feita com o TI.
 
 Referência: https://vercel.com/docs/git/vercel-for-github

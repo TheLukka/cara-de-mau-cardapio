@@ -1,5 +1,7 @@
 # Pedidos de fatias — piloto Cara de Mau
 
+> Documento histórico do protótipo de pedidos. O alvo atual da Vercel publica apenas o cardápio visual de consulta. As rotas de pedidos e cozinha descritas abaixo não estão disponíveis no site publicado.
+
 Esta versão é um ambiente privado de teste. Os pedidos são gravados no servidor, mas não entram na produção e não acionam impressão automática. Não é uma implantação operacional no restaurante.
 
 ## Teste do fluxo

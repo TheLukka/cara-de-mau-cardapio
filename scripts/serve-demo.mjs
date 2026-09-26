@@ -47,5 +47,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const port = Number(process.env.PORT || 4173);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT inválida.');
   const server = await createDemoServer();
-  server.listen(port, '127.0.0.1', () => console.log(`Demonstração local: http://127.0.0.1:${port}. Sem pedidos reais.`));
+  server.listen(port, '127.0.0.1', () => console.log(`Cardápio visual local: http://127.0.0.1:${port}. Consulta apenas.`));
 }
