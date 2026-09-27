@@ -8,19 +8,13 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Cardápio de sabores · Cara de Mau</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preload" as="image" href="assets/logo.svg" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script>
-    try {
-      if (matchMedia('(prefers-reduced-motion: no-preference)').matches && !location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-        document.documentElement.classList.add('launch-pending');
-        // The page must stay usable even if the deferred motion script fails to load.
-        setTimeout(() => {
-          document.documentElement.classList.remove('launch-pending');
-          document.querySelectorAll('[data-launch-inert]').forEach(element => { element.inert = false; });
-        }, 3400);
-      }
-    } catch { /* Show the cardápio immediately if motion setup is unavailable. */ }
+    // Set before first paint. The independent controller below starts the clock
+    // only after the logo is ready; slow deferred scripts cannot skip the intro.
+    if (!location.hash) document.documentElement.classList.add('launch-pending');
   </script>
   <script src="motion.js" defer></script>
   <script src="menu.js" defer></script>
@@ -32,14 +26,22 @@
     <div class="launch-glow" aria-hidden="true"></div>
     <div class="launch-content">
       <span class="launch-emblem" aria-hidden="true">✦</span>
-      <img class="launch-logo" src="assets/logo.svg" width="310" height="84" alt="Cara de Mau">
+      <div class="launch-logo-wrap">
+        <img class="launch-logo" src="assets/logo.svg" width="310" height="84" alt="Cara de Mau" fetchpriority="high">
+        <span class="launch-logo-sheen" aria-hidden="true"></span>
+      </div>
       <span class="launch-caption">O MAPA DOS SABORES ESTÁ SE ABRINDO</span>
       <span class="sr-only" role="status">Preparando o cardápio</span>
       <span class="launch-progress" aria-hidden="true"><span></span></span>
     </div>
     <button class="launch-skip" type="button">Pular abertura <span aria-hidden="true">↗</span></button>
   </section>
+  <div id="site-content">
   <a class="skip-link" href="#sabores">Pular para os sabores</a>
+  <main id="inicio">
+    <div class="landing-track">
+      <div class="landing-pin">
+        <div class="landing-scene">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="Cara de Mau, voltar ao início">
@@ -50,7 +52,6 @@
     </div>
   </header>
 
-  <main id="inicio">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-photo" aria-hidden="true"><img src="assets/hero.webp" width="946" height="775" alt="" fetchpriority="high" decoding="async"></div>
       <div class="hero-shade" aria-hidden="true"></div>
@@ -63,18 +64,19 @@
         </div>
         <div class="hero-side"><span>PORTO CARA DE MAU</span><span>GRAMADO · RS</span></div>
       </div>
-      <div class="hero-rule" aria-hidden="true"></div>
+      <a class="hero-scroll" href="#sabores"><span>Role para descobrir</span><span class="scroll-line" aria-hidden="true"></span><span aria-hidden="true">↓</span></a>
     </section>
-
-    <section class="intro" aria-label="Sobre o cardápio">
-      <div class="container intro-inner">
-        <div class="intro-title"><span class="small-star" aria-hidden="true">✦</span><p>O MAPA DOS SABORES</p><strong>O tesouro está<br>à mesa.</strong></div>
-        <p class="intro-copy">Passeie pelos sabores salgados e doces do Cara de Mau. Use a busca para encontrar aquele que chamou sua atenção e confirme ingredientes e disponibilidade com a tripulação.</p>
-        <div class="intro-stat"><strong>120</strong><span>sabores<br>para descobrir</span></div>
+        </div>
       </div>
-    </section>
+    </div>
 
-    <section class="menu-section" id="sabores" aria-labelledby="menu-heading">
+    <div class="catalog-route" id="sabores" tabindex="-1">
+    <div class="catalog-surface">
+    <nav class="catalog-nav container" aria-label="Navegação do cardápio">
+      <a href="#inicio" aria-label="Cara de Mau, voltar à capa"><img src="assets/logo.svg" width="130" height="56" alt="Cara de Mau"></a>
+      <a class="back-to-cover" href="#inicio">Voltar à capa <span aria-hidden="true">↑</span></a>
+    </nav>
+    <section class="menu-section" aria-labelledby="menu-heading">
       <div class="container">
         <div class="section-heading">
           <div><p class="section-kicker">ESCOLHA SUA ROTA</p><h2 id="menu-heading">Explore o cardápio<span class="heading-dot">.</span></h2></div>
@@ -129,6 +131,8 @@
         </aside>
       </div>
     </section>
+    </div>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -137,5 +141,68 @@
       <a href="https://sabores.carademau.com.br/" target="_blank" rel="noopener noreferrer">Cardápio de origem <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
+  </div>
+  <script>
+    // Keep the intro independent of deferred JS: even if motion.js stalls,
+    // the logo plays, Skip works, and a bounded deadline releases the page.
+    (() => {
+      const root = document.documentElement;
+      if (!root.classList.contains('launch-pending')) return;
+      const content = document.getElementById('site-content');
+      const skip = document.querySelector('.launch-skip');
+      const logo = document.querySelector('.launch-logo');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+      let finished = false;
+      let started = false;
+      content.inert = true;
+
+      function release(immediate = false) {
+        if (finished) return;
+        finished = true;
+        document.removeEventListener('keydown', onEscape);
+        document.removeEventListener('visibilitychange', begin);
+        const restore = () => {
+          root.classList.remove('launch-pending', 'launch-started', 'launch-exiting');
+          content.inert = false;
+          if (document.activeElement === skip) {
+            const heading = document.getElementById('hero-title');
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+          }
+        };
+        if (immediate || reduced.matches) restore();
+        else {
+          root.classList.add('launch-exiting', 'launch-reveal');
+          setTimeout(restore, 720);
+        }
+      }
+
+      function onEscape(event) {
+        if (event.key === 'Escape') release(true);
+      }
+      function decode(image) {
+        return image?.decode ? image.decode().catch(() => {}) : Promise.resolve();
+      }
+      function begin() {
+        if (started || finished || document.hidden) return;
+        started = true;
+        Promise.race([decode(logo), wait(800)]).then(() => {
+          if (finished) return;
+          root.classList.add('launch-started');
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            const parsed = document.readyState !== 'loading' ? Promise.resolve() : new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
+            const ready = Promise.all([parsed, decode(document.querySelector('.hero-photo img'))]);
+            Promise.all([wait(reduced.matches ? 650 : 2300), Promise.race([ready, wait(3600)])]).then(() => release());
+          }));
+        });
+      }
+      skip.addEventListener('click', () => release(true));
+      document.addEventListener('keydown', onEscape);
+      document.addEventListener('visibilitychange', begin);
+      window.addEventListener('pageshow', event => { if (event.persisted) release(true); });
+      begin();
+    })();
+  </script>
 </body>
 </html>
