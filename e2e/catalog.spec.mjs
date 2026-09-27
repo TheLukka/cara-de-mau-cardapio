@@ -7,12 +7,13 @@ async function openCover(page) {
 }
 
 const opacity = locator => locator.evaluate(element => Number(getComputedStyle(element).opacity));
+const reveal = page => page.locator('.landing-pin').evaluate(element => document.documentElement.classList.contains('scene-ready') ? 1 - Number(getComputedStyle(element).opacity) : 1);
 
 test('guarda e remove um sabor, persistindo após recarregar', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/#sabores');
-  await expect.poll(() => opacity(page.locator('.catalog-surface'))).toBe(1);
+  await expect.poll(() => reveal(page)).toBe(1);
   await expect(page.locator('.pizza-card:visible')).toHaveCount(120);
   const first = page.locator('.pizza-card').first();
   const name = await first.locator('h3').innerText();
@@ -31,7 +32,7 @@ test('guarda e remove um sabor, persistindo após recarregar', async ({ page }) 
 
 test('busca e categorias não se tornam pedidos', async ({ page }) => {
   await page.goto('/#sabores');
-  await expect.poll(() => opacity(page.locator('.catalog-surface'))).toBe(1);
+  await expect.poll(() => reveal(page)).toBe(1);
   await page.getByRole('searchbox').fill('camarão');
   await expect(page.locator('.pizza-card:visible')).toHaveCount(2);
   await page.getByRole('button', { name: /Limpar filtros/ }).click();
@@ -112,7 +113,7 @@ test('capa preenche a tela sem revelar faixa do cardápio, inclusive em tela peq
   for (const size of [page.viewportSize(), { width: 320, height: 568 }]) {
     await page.setViewportSize(size);
     await expect.poll(() => page.locator('.landing-scene').evaluate(element => Math.abs(element.getBoundingClientRect().bottom - window.innerHeight))).toBeLessThan(2);
-    await expect.poll(() => opacity(page.locator('.catalog-surface'))).toBe(0);
+    await expect.poll(() => reveal(page)).toBe(0);
     expect(await page.locator('.catalog-surface').evaluate(element => element.inert)).toBe(true);
     expect(await page.evaluate(() => Boolean(document.elementFromPoint(innerWidth / 2, innerHeight - 2)?.closest('.landing-scene')))).toBe(true);
     const button = await page.locator('.hero-cta').boundingBox();
@@ -129,8 +130,8 @@ test('rolagem sobrepõe os sabores enquanto a capa diminui e apaga; subir revert
   await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end * 0.6);
   await expect.poll(() => opacity(cover)).toBeLessThan(0.5);
   expect(await opacity(cover)).toBeGreaterThan(0.1);
-  await expect.poll(() => opacity(catalog)).toBeGreaterThan(0.4);
-  expect(await opacity(catalog)).toBeLessThan(0.9);
+  await expect.poll(() => reveal(page)).toBeGreaterThan(0.4);
+  expect(await reveal(page)).toBeLessThan(0.9);
   const width = await cover.evaluate(element => element.getBoundingClientRect().width / innerWidth);
   expect(width).toBeLessThan(0.95);
   const catalogTop = await catalog.evaluate(element => element.getBoundingClientRect().top);
@@ -139,13 +140,13 @@ test('rolagem sobrepõe os sabores enquanto a capa diminui e apaga; subir revert
   expect(await page.evaluate(() => Boolean(document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('.catalog-surface')))).toBe(true);
 
   await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end + 200);
-  await expect.poll(() => opacity(catalog)).toBe(1);
+  await expect.poll(() => reveal(page)).toBe(1);
   expect(await opacity(cover)).toBe(0);
   expect(await catalog.evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(-200, 0);
   await expect(page.locator('.pizza-card:visible')).toHaveCount(120);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect.poll(() => opacity(cover)).toBe(1);
-  await expect.poll(() => opacity(catalog)).toBe(0);
+  await expect.poll(() => reveal(page)).toBe(0);
   expect(await catalog.evaluate(element => element.inert)).toBe(true);
 });
 
@@ -155,6 +156,7 @@ test('botão percorre a transição continuamente, sem reposicionar a lista a ca
   const recording = page.evaluate(() => new Promise(resolve => {
     const catalog = document.querySelector('.catalog-surface');
     const cover = document.querySelector('.landing-scene');
+    const pin = document.querySelector('.landing-pin');
     const frames = [];
     let started = 0;
     // Measure from the real activation, not from Playwright's preparation and
@@ -165,7 +167,10 @@ test('botão percorre a transição continuamente, sem reposicionar a lista a ca
         time: Math.round(performance.now() - started),
         y: scrollY,
         top: catalog.getBoundingClientRect().top,
-        incoming: Number(getComputedStyle(catalog).opacity),
+        incoming: 1 - Number(getComputedStyle(pin).opacity),
+        catalogOpacity: Number(getComputedStyle(catalog).opacity),
+        fadeHeight: pin.offsetHeight,
+        viewportHeight: innerHeight,
         outgoing: Number(getComputedStyle(cover).opacity),
         transform: getComputedStyle(catalog).transform
       });
@@ -186,6 +191,8 @@ test('botão percorre a transição continuamente, sem reposicionar a lista a ca
   expect(frames.filter(frame => frame.y > 5 && frame.y < end - 5).length, JSON.stringify(frames)).toBeGreaterThan(3);
   for (const [index, frame] of frames.entries()) {
     expect(frame.transform).toBe('none');
+    expect(frame.catalogOpacity).toBe(1);
+    expect(frame.fadeHeight).toBeLessThanOrEqual(frame.viewportHeight + 1);
     expect(Math.abs(frame.top - Math.min(0, end - frame.y))).toBeLessThan(2);
     if (!index) continue;
     expect(frame.y).toBeGreaterThanOrEqual(frames[index - 1].y - 1);
@@ -201,16 +208,16 @@ test('mudanças de altura não mudam a âncora durante a transição nem ao usar
   const end = await page.locator('#sabores').evaluate(element => element.offsetTop);
   const catalog = page.locator('.catalog-surface');
   await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), end * 0.6);
-  await expect.poll(() => opacity(catalog)).toBeGreaterThan(0.4);
-  const initialOpacity = await opacity(catalog);
+  await expect.poll(() => reveal(page)).toBeGreaterThan(0.4);
+  const initialOpacity = await reveal(page);
   for (const height of [size.height - 90, size.height]) {
     await page.setViewportSize({ width: size.width, height });
     expect(await page.locator('#sabores').evaluate(element => element.offsetTop)).toBe(end);
     expect(await catalog.evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(0, 0);
-    expect(await opacity(catalog)).toBeCloseTo(initialOpacity, 2);
+    expect(await reveal(page)).toBeCloseTo(initialOpacity, 2);
   }
   await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), end);
-  await expect.poll(() => opacity(catalog)).toBe(1);
+  await expect.poll(() => reveal(page)).toBe(1);
   await page.getByRole('searchbox').focus();
   // A virtual keyboard can make the viewport shorter than the scene cutoff.
   await page.setViewportSize({ width: size.width, height: 380 });
@@ -232,7 +239,7 @@ test('fallback sem timeline nativa mantém as camadas estáveis em ambas as dire
     await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), end * progress);
     const incoming = Math.max(0, Math.min(1, (progress - 0.1) / 0.9));
     const expectedOpacity = incoming * incoming * (3 - 2 * incoming);
-    await expect.poll(async () => Math.abs(await opacity(page.locator('.catalog-surface')) - expectedOpacity)).toBeLessThan(0.005);
+    await expect.poll(async () => Math.abs(await reveal(page) - expectedOpacity)).toBeLessThan(0.005);
     const geometry = await page.locator('.catalog-surface').evaluate(element => ({ top: element.getBoundingClientRect().top, transform: getComputedStyle(element).transform }));
     expect(geometry.transform).toBe('none');
     expect(Math.abs(geometry.top - Math.min(0, end * (1 - progress)))).toBeLessThan(2);
@@ -242,12 +249,12 @@ test('fallback sem timeline nativa mantém as camadas estáveis em ambas as dire
 test('links diretos, retorno à capa e atalho de teclado chegam aos sabores', async ({ page }) => {
   await page.goto('/#sabores');
   await expect(page.locator('#launch-screen')).toBeHidden();
-  await expect.poll(() => opacity(page.locator('.catalog-surface'))).toBe(1);
+  await expect.poll(() => reveal(page)).toBe(1);
   await page.getByRole('link', { name: /Voltar à capa/, exact: false }).last().click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await page.locator('.skip-link').focus();
   await page.keyboard.press('Enter');
-  await expect.poll(() => opacity(page.locator('.catalog-surface'))).toBe(1);
+  await expect.poll(() => reveal(page)).toBe(1);
   await page.getByRole('searchbox').fill('chocolate');
   await expect(page.locator('#results-count')).not.toHaveText('120 sabores encontrados');
 });

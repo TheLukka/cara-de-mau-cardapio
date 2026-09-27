@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  const pin = document.querySelector('.landing-pin');
   const cover = document.querySelector('.landing-scene');
   const catalog = document.querySelector('.catalog-surface');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,13 +22,14 @@
     if (progress === lastProgress) return;
     lastProgress = progress;
     // Native timelines keep the visual progress on the browser's scroll clock.
-    // Older engines only need two fades and a viewport-sized cover transform.
-    // The long catalog NEVER gets a compensating transform or animated clip.
+    // Both fades are viewport-sized. Revealing the opaque catalog beneath a
+    // fading cover gives the same crossfade without compositing a 120-card
+    // translucent surface (an expensive first frame in mobile WebKit).
     if (!nativeTimeline) {
       const outgoing = ease(progress);
       cover.style.opacity = (1 - outgoing).toFixed(4);
       cover.style.transform = `scale(${(1 - outgoing * 0.16).toFixed(4)})`;
-      catalog.style.opacity = ease(clamp((progress - 0.1) / 0.9)).toFixed(4);
+      pin.style.opacity = (1 - ease(clamp((progress - 0.1) / 0.9))).toFixed(4);
     }
     const inCatalog = progress > 0.55;
     if (cover.inert !== inCatalog) cover.inert = inCatalog;
@@ -55,7 +57,7 @@
     if (enabled) {
       render();
     } else {
-      for (const element of [cover, catalog]) {
+      for (const element of [pin, cover, catalog]) {
         element.removeAttribute('style');
         element.inert = false;
       }
