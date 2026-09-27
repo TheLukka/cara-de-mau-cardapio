@@ -10,7 +10,12 @@ async function openCover(page) {
   await expect(page.locator('#launch-screen')).toBeHidden();
 }
 
-test('botão percorre a transição continuamente, sem reposicionar a lista a cada quadro', async ({ page }, testInfo) => {
+for (const fallback of [false, true]) {
+test(`botão percorre a transição continuamente (${fallback ? 'fallback' : 'nativo'})`, async ({ page }, testInfo) => {
+  if (fallback) await page.addInitScript(() => {
+    const supports = CSS.supports.bind(CSS);
+    CSS.supports = (...args) => args[0].includes('animation-timeline') ? false : supports(...args);
+  });
   await openCover(page);
   const end = await page.locator('#sabores').evaluate(element => element.offsetTop);
   const recording = page.evaluate(() => new Promise(resolve => {
@@ -23,7 +28,8 @@ test('botão percorre a transição continuamente, sem reposicionar a lista a ca
     // actionability waits (which vary considerably in mobile WebKit on CI).
     const deadline = setTimeout(() => resolve(frames), 6000);
     function sample() {
-      frames.push({
+      const readingStarted = performance.now();
+      const reading = {
         time: Math.round(performance.now() - started),
         y: scrollY,
         top: catalog.getBoundingClientRect().top,
@@ -33,7 +39,9 @@ test('botão percorre a transição continuamente, sem reposicionar a lista a ca
         viewportHeight: innerHeight,
         outgoing: Number(getComputedStyle(cover).opacity),
         transform: getComputedStyle(catalog).transform
-      });
+      };
+      reading.readCost = performance.now() - readingStarted;
+      frames.push(reading);
       if (performance.now() - started < 1400) requestAnimationFrame(sample);
       else {
         clearTimeout(deadline);
@@ -48,7 +56,7 @@ test('botão percorre a transição continuamente, sem reposicionar a lista a ca
   await page.getByRole('link', { name: /Conhecer os sabores/ }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(end);
   const frames = await recording;
-  console.log(JSON.stringify({ project: testInfo.project.name, intermediateFrames: frames.filter(frame => frame.y > 5 && frame.y < end - 5).length, maxFrameGapMs: Math.max(...frames.slice(1).map((frame, index) => frame.time - frames[index].time)) }));
+  console.log(JSON.stringify({ project: testInfo.project.name, fallback, intermediateFrames: frames.filter(frame => frame.y > 5 && frame.y < end - 5).length, maxReadCostMs: Math.max(...frames.map(frame => frame.readCost)), maxFrameGapMs: Math.max(...frames.slice(1).map((frame, index) => frame.time - frames[index].time)) }));
   expect(frames.filter(frame => frame.y > 5 && frame.y < end - 5).length, JSON.stringify(frames)).toBeGreaterThan(3);
   for (const [index, frame] of frames.entries()) {
     expect(frame.transform).toBe('none');
@@ -61,4 +69,28 @@ test('botão percorre a transição continuamente, sem reposicionar a lista a ca
     expect(frame.outgoing).toBeLessThanOrEqual(frames[index - 1].outgoing + 0.04);
   }
   await expect(page.getByRole('searchbox')).toBeEnabled();
+});
+}
+
+test('amostra leve da rolagem pelo botão sem forçar cálculo de estilo', async ({ page }, testInfo) => {
+  await openCover(page);
+  const end = await page.locator('#sabores').evaluate(element => element.offsetTop);
+  const recording = page.evaluate(() => new Promise(resolve => {
+    const frames = [];
+    let started;
+    function sample() {
+      frames.push({ time: Math.round(performance.now() - started), y: scrollY });
+      if (performance.now() - started < 1400) requestAnimationFrame(sample);
+      else resolve(frames);
+    }
+    document.querySelector('.hero-cta').addEventListener('click', () => {
+      started = performance.now();
+      requestAnimationFrame(sample);
+    }, { once: true });
+  }));
+  await page.getByRole('link', { name: /Conhecer os sabores/ }).click();
+  const frames = await recording;
+  console.log(JSON.stringify({ project: testInfo.project.name, lightweight: true, frames }));
+  expect(frames.filter(frame => frame.y > 5 && frame.y < end - 5).length).toBeGreaterThan(3);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(end);
 });
