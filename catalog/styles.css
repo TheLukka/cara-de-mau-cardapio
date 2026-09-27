@@ -47,7 +47,8 @@ a{color:inherit}
 .hero-cta span{font-size:1.25rem;line-height:1}
 .hero-side{align-self:flex-end;display:flex;gap:11px;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.68rem;font-weight:700;letter-spacing:.2em;color:#ecd6b5;text-shadow:0 1px 4px #0008}
 .hero-side span+span{color:#d2ac78}
-.menu-section{padding:75px 0 84px;background:radial-gradient(circle at 15% 9%,#fff9ea 0,transparent 34%),var(--paper)}
+/* Keep the decorative raster bounded; the 120-card section can be very tall. */
+.menu-section{padding:75px 0 84px;background-color:var(--paper);background-image:radial-gradient(circle at 15% 9%,#fff9ea 0,transparent 65%);background-size:100% 900px;background-repeat:no-repeat}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:30px}
 .section-kicker{color:#9c6338;font-weight:700;font-size:.75rem;letter-spacing:.2em;margin:0 0 11px}
 .section-heading h2{font-family:var(--serif);font-size:clamp(1.85rem,3.4vw,3.1rem);font-weight:500;line-height:1.23;letter-spacing:-.05em;margin:0}
