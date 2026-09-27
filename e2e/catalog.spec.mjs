@@ -145,6 +145,8 @@ test('rolagem sobrepõe os sabores enquanto a capa diminui e apaga; subir revert
   expect(await opacity(cover)).toBe(0);
   expect(await catalog.evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(-200, 0);
   await expect(page.locator('.pizza-card:visible')).toHaveCount(120);
+  await page.locator('.pizza-card').last().scrollIntoViewIfNeeded();
+  await expect(page.locator('.pizza-card').last()).toBeInViewport();
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect.poll(() => opacity(cover)).toBe(1);
   await expect.poll(() => reveal(page)).toBe(0);

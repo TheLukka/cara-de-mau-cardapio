@@ -4,6 +4,7 @@
   const pin = document.querySelector('.landing-pin');
   const cover = document.querySelector('.landing-scene');
   const catalog = document.querySelector('.catalog-surface');
+  const catalogRoute = document.querySelector('.catalog-route');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const nativeTimeline = CSS.supports('animation-timeline: scroll(root block)') && CSS.supports('animation-range: 0px 1px');
   let enabled = false;
@@ -21,6 +22,7 @@
     const progress = clamp(window.scrollY / distance);
     if (progress === lastProgress) return;
     lastProgress = progress;
+    root.classList.toggle('catalog-entered', progress >= 1);
     // Native timelines keep the visual progress on the browser's scroll clock.
     // Both fades are viewport-sized. Revealing the opaque catalog beneath a
     // fading cover gives the same crossfade without compositing a 120-card
@@ -40,6 +42,13 @@
     if (!frame) frame = requestAnimationFrame(render);
   }
 
+  function reserveCatalogHeight() {
+    // Reserve the full document height while only a viewport-sized catalog
+    // window is sticky. Read on content resize, never on scroll frames.
+    if (enabled) catalogRoute.style.minHeight = `${catalog.scrollHeight + distance}px`;
+    else catalogRoute.style.removeProperty('min-height');
+  }
+
   function measure(force = false) {
     // Freeze the runway during a gesture and while using the catalog. Mobile
     // toolbars/keyboards resize the height, but must not move the anchor or
@@ -57,16 +66,20 @@
     if (enabled) {
       render();
     } else {
+      root.classList.remove('catalog-entered');
       for (const element of [pin, cover, catalog]) {
         element.removeAttribute('style');
         element.inert = false;
       }
     }
+    reserveCatalogHeight();
   }
 
   window.addEventListener('scroll', requestRender, { passive: true });
   window.addEventListener('resize', () => measure(), { passive: true });
   window.addEventListener('pageshow', () => measure());
   reduced.addEventListener('change', () => measure(true));
+  const contentResize = new ResizeObserver(reserveCatalogHeight);
+  for (const section of catalog.children) contentResize.observe(section);
   measure();
 })();
