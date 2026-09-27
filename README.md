@@ -34,7 +34,7 @@ O pacote público `arch-contract` atende projetos TypeScript, mas o cardápio us
 
 | Caminho | Função |
 | --- | --- |
-| `catalog/index.html`, `catalog/styles.css`, `catalog/app.js`, `catalog/favorites.js` | Interface visual e armazenamento local dos favoritos |
+| `catalog/index.html`, `catalog/styles.css`, `catalog/motion.js`, `catalog/app.js`, `catalog/favorites.js` | Interface, animação de abertura/rolagem e favoritos locais |
 | `public/menu.js` | Nomes, descrições, ingredientes e categorias dos 120 sabores |
 | `public/assets/` | Logotipo, fotografia e fontes locais |
 | `scripts/build-vercel.mjs` | Copia somente os arquivos do cardápio para `vercel-dist/` |
@@ -43,7 +43,7 @@ O pacote público `arch-contract` atende projetos TypeScript, mas o cardápio us
 
 Não edite arquivos gerados em `vercel-dist/` ou `dist/`. O build da Vercel contém uma única página e assets; URLs antigas como `/login`, `/mesas` e `/cozinha` não fazem parte dele.
 
-O movimento é restrito ao retorno visual de favoritos e estados vazios, desativado quando o aparelho prefere menos animação. A busca e os filtros são imediatos. Como o catálogo de texto é local e síncrono, não existe carregamento remoto a justificar skeleton ou barra de progresso; a foto principal carrega com prioridade e o logotipo do rodapé usa carregamento tardio.
+A abertura mostra a logo animada em cada navegação comum por cerca de dois segundos, enquanto a foto principal fica pronta, com limite de espera e botão para pular. A capa apaga gradualmente ao rolar, e as seções entram em cena. Com redução de movimento, esses efeitos são desativados. A busca e os filtros continuam imediatos; os 120 textos são locais e não precisam de carregamento remoto. A foto principal carrega com prioridade e o logotipo do rodapé usa carregamento tardio.
 
 ## Conteúdo e origem
 

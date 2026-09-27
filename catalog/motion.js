@@ -29,7 +29,7 @@
         }
       };
       if (immediate) restore();
-      else setTimeout(restore, 620);
+      else setTimeout(restore, 760);
     }
 
     function onEscape(event) {
@@ -52,8 +52,8 @@
         }
       });
       Promise.all([
-        Promise.race([imageReady, new Promise(resolve => setTimeout(resolve, 1400))]),
-        new Promise(resolve => setTimeout(resolve, 240))
+        Promise.race([imageReady, new Promise(resolve => setTimeout(resolve, 1900))]),
+        new Promise(resolve => setTimeout(resolve, 1150))
       ]).then(() => release());
     }
   }
@@ -64,7 +64,10 @@
   function updateParallax() {
     frame = 0;
     if (reducedMotion.matches) return;
-    hero.style.setProperty('--hero-travel', `${Math.min(65, Math.max(0, window.scrollY) * 0.115).toFixed(1)}px`);
+    const traveled = Math.max(0, window.scrollY);
+    const progress = Math.min(1, traveled / (hero.offsetHeight * 0.78));
+    hero.style.setProperty('--hero-travel', `${Math.min(65, traveled * 0.115).toFixed(1)}px`);
+    hero.style.setProperty('--hero-fade', (1 - progress * 0.94).toFixed(3));
   }
   function requestParallax() {
     if (!frame) frame = requestAnimationFrame(updateParallax);
@@ -72,8 +75,9 @@
   window.addEventListener('scroll', requestParallax, { passive: true });
   updateParallax();
 
+  let observer;
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
+    observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add('reveal-visible');
@@ -85,11 +89,13 @@
       element.classList.add('reveal-pending');
       observer.observe(element);
     });
-    reducedMotion.addEventListener?.('change', () => {
-      if (!reducedMotion.matches) return;
-      hero.style.removeProperty('--hero-travel');
-      revealTargets.forEach(element => { element.classList.remove('reveal-pending'); });
-      observer.disconnect();
-    });
   }
+  reducedMotion.addEventListener?.('change', () => {
+    if (reducedMotion.matches) {
+      hero.style.removeProperty('--hero-travel');
+      hero.style.removeProperty('--hero-fade');
+      revealTargets.forEach(element => { element.classList.remove('reveal-pending'); });
+      observer?.disconnect();
+    } else updateParallax();
+  });
 })();

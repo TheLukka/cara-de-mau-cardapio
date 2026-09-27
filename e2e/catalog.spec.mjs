@@ -43,9 +43,10 @@ test('redução de movimento mantém o estado vazio legível', async ({ page }) 
   expect(await page.locator('#empty-state').evaluate(element => getComputedStyle(element).animationName)).toBe('none');
   await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
   expect(await page.locator('.hero').evaluate(element => element.style.getPropertyValue('--hero-travel'))).toBe('');
+  expect(await page.locator('.hero').evaluate(element => element.style.getPropertyValue('--hero-fade'))).toBe('');
 });
 
-test('abertura pode ser pulada e não reaparece ao recarregar', async ({ page }) => {
+test('logo animada pode ser pulada e a abertura reaparece ao recarregar', async ({ page }) => {
   let releaseImage;
   let routeHandled;
   const imageHandled = new Promise(resolve => { routeHandled = resolve; });
@@ -56,21 +57,28 @@ test('abertura pode ser pulada e não reaparece ao recarregar', async ({ page })
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#launch-screen')).toBeVisible();
+  expect(await page.locator('.launch-logo').evaluate(element => getComputedStyle(element).animationName)).toBe('launch-logo-arrive');
   await page.getByRole('button', { name: /Pular abertura/ }).click();
   await expect(page.locator('#launch-screen')).toBeHidden();
   expect(await page.getByRole('heading', { name: /Uma aventura/ }).isVisible()).toBe(true);
   releaseImage();
   await imageHandled;
   await page.unroute('**/assets/hero.webp');
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#launch-screen')).toBeVisible();
   await expect(page.locator('#launch-screen')).toBeHidden();
 });
 
-test('capa acompanha a rolagem sem alargar a tela', async ({ page }) => {
+test('foto e texto fazem fade out ao rolar e voltam ao subir', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#launch-screen')).toBeHidden();
+  expect(await page.locator('.hero-inner').evaluate(element => Number(getComputedStyle(element).opacity))).toBe(1);
   await page.evaluate(() => window.scrollTo({ top: 360, behavior: 'instant' }));
   await expect.poll(() => page.locator('.hero').evaluate(element => element.style.getPropertyValue('--hero-travel'))).not.toBe('0.0px');
+  await expect.poll(() => page.locator('.hero-inner').evaluate(element => Number(getComputedStyle(element).opacity))).toBeLessThan(0.5);
+  await expect.poll(() => page.locator('.hero-photo').evaluate(element => Number(getComputedStyle(element).opacity))).toBeLessThan(0.5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   await expect(page.locator('.intro-title')).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect.poll(() => page.locator('.hero-inner').evaluate(element => Number(getComputedStyle(element).opacity))).toBeGreaterThan(0.95);
 });

@@ -12,16 +12,15 @@
   <link rel="stylesheet" href="styles.css">
   <script>
     try {
-      if (matchMedia('(prefers-reduced-motion: no-preference)').matches && !sessionStorage.getItem('cara-de-mau:intro:v1') && !location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches && !location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
         document.documentElement.classList.add('launch-pending');
-        sessionStorage.setItem('cara-de-mau:intro:v1', 'seen');
         // The page must stay usable even if the deferred motion script fails to load.
         setTimeout(() => {
           document.documentElement.classList.remove('launch-pending');
           document.querySelectorAll('[data-launch-inert]').forEach(element => { element.inert = false; });
-        }, 2600);
+        }, 3400);
       }
-    } catch { /* Storage may be unavailable; show the cardápio immediately. */ }
+    } catch { /* Show the cardápio immediately if motion setup is unavailable. */ }
   </script>
   <script src="motion.js" defer></script>
   <script src="menu.js" defer></script>
