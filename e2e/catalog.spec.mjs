@@ -156,9 +156,13 @@ test('botão percorre a transição continuamente, sem reposicionar a lista a ca
     const catalog = document.querySelector('.catalog-surface');
     const cover = document.querySelector('.landing-scene');
     const frames = [];
-    const started = performance.now();
+    let started = 0;
+    // Measure from the real activation, not from Playwright's preparation and
+    // actionability waits (which vary considerably in mobile WebKit on CI).
+    const deadline = setTimeout(() => resolve(frames), 6000);
     function sample() {
       frames.push({
+        time: Math.round(performance.now() - started),
         y: scrollY,
         top: catalog.getBoundingClientRect().top,
         incoming: Number(getComputedStyle(catalog).opacity),
@@ -166,14 +170,20 @@ test('botão percorre a transição continuamente, sem reposicionar a lista a ca
         transform: getComputedStyle(catalog).transform
       });
       if (performance.now() - started < 1400) requestAnimationFrame(sample);
-      else resolve(frames);
+      else {
+        clearTimeout(deadline);
+        resolve(frames);
+      }
     }
-    requestAnimationFrame(sample);
+    document.querySelector('.hero-cta').addEventListener('click', () => {
+      started = performance.now();
+      requestAnimationFrame(sample);
+    }, { once: true });
   }));
   await page.getByRole('link', { name: /Conhecer os sabores/ }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(end);
   const frames = await recording;
-  expect(frames.filter(frame => frame.y > 5 && frame.y < end - 5).length).toBeGreaterThan(3);
+  expect(frames.filter(frame => frame.y > 5 && frame.y < end - 5).length, JSON.stringify(frames)).toBeGreaterThan(3);
   for (const [index, frame] of frames.entries()) {
     expect(frame.transform).toBe('none');
     expect(Math.abs(frame.top - Math.min(0, end - frame.y))).toBeLessThan(2);
