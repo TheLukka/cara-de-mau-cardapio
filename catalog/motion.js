@@ -1,14 +1,14 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const track = document.querySelector('.landing-track');
-  const pin = document.querySelector('.landing-pin');
   const cover = document.querySelector('.landing-scene');
   const catalog = document.querySelector('.catalog-surface');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const room = matchMedia('(min-height: 420px)');
+  const nativeTimeline = CSS.supports('animation-timeline: scroll(root block)') && CSS.supports('animation-range: 0px 1px');
   let enabled = false;
   let distance = 1;
+  let viewportWidth = 0;
+  let lastProgress = -1;
   let frame = 0;
 
   const clamp = value => Math.min(1, Math.max(0, value));
@@ -17,48 +17,54 @@
   function render() {
     frame = 0;
     if (!enabled) return;
-    const traveled = Math.max(0, window.scrollY - track.offsetTop);
-    const progress = clamp(traveled / distance);
-    const outgoing = ease(progress);
-    const incoming = ease(clamp((progress - 0.1) / 0.9));
-
-    cover.style.opacity = (1 - outgoing).toFixed(4);
-    cover.style.transform = `scale(${(1 - outgoing * 0.16).toFixed(4)}) translate3d(0,${(-outgoing * 24).toFixed(1)}px,0)`;
-    // Cancel document movement during the transition. At its end this reaches
-    // zero, so the same catalog continues in normal flow (no cloned cards).
-    catalog.style.transform = `translate3d(0,${(-Math.max(0, distance - traveled) + (1 - incoming) * 64).toFixed(1)}px,0)`;
-    catalog.style.opacity = incoming.toFixed(4);
-    catalog.style.borderRadius = `${((1 - incoming) * 28).toFixed(1)}px ${((1 - incoming) * 28).toFixed(1)}px 0 0`;
-    catalog.classList.toggle('scene-visible', incoming > 0);
-    cover.inert = progress > 0.55;
-    catalog.inert = progress <= 0.55;
+    const progress = clamp(window.scrollY / distance);
+    if (progress === lastProgress) return;
+    lastProgress = progress;
+    // Native timelines keep the visual progress on the browser's scroll clock.
+    // Older engines only need two fades and a viewport-sized cover transform.
+    // The long catalog NEVER gets a compensating transform or animated clip.
+    if (!nativeTimeline) {
+      const outgoing = ease(progress);
+      cover.style.opacity = (1 - outgoing).toFixed(4);
+      cover.style.transform = `scale(${(1 - outgoing * 0.16).toFixed(4)})`;
+      catalog.style.opacity = ease(clamp((progress - 0.1) / 0.9)).toFixed(4);
+    }
+    const inCatalog = progress > 0.55;
+    if (cover.inert !== inCatalog) cover.inert = inCatalog;
+    if (catalog.inert === inCatalog) catalog.inert = !inCatalog;
   }
 
   function requestRender() {
     if (!frame) frame = requestAnimationFrame(render);
   }
 
-  function measure() {
-    // svh keeps the runway stable when iOS hides its toolbars; dvh lets the
-    // pinned cover continue filling the visible screen as the bars move.
-    enabled = !reduced.matches && room.matches;
+  function measure(force = false) {
+    // Freeze the runway during a gesture and while using the catalog. Mobile
+    // toolbars/keyboards resize the height, but must not move the anchor or
+    // disable the scene halfway through a scroll. Width/orientation changes
+    // and resizing at the top may safely establish a new geometry.
+    if (!force && innerWidth === viewportWidth && (scrollY > 1 || document.activeElement?.matches('input,select,textarea'))) return;
+    viewportWidth = innerWidth;
+    distance = Math.max(1, innerHeight);
+    enabled = !reduced.matches && distance >= 420;
+    root.style.setProperty('--scene-height', `${distance}px`);
+    root.style.setProperty('--scene-runway', `${distance}px`);
     root.classList.toggle('scene-ready', enabled);
+    root.classList.toggle('scene-native', enabled && nativeTimeline);
+    lastProgress = -1;
     if (enabled) {
-      distance = Math.max(1, track.offsetHeight - pin.offsetHeight);
       render();
     } else {
       for (const element of [cover, catalog]) {
         element.removeAttribute('style');
         element.inert = false;
       }
-      catalog.classList.remove('scene-visible');
     }
   }
 
   window.addEventListener('scroll', requestRender, { passive: true });
-  window.addEventListener('resize', measure, { passive: true });
-  window.addEventListener('pageshow', measure);
-  reduced.addEventListener('change', measure);
-  room.addEventListener('change', measure);
+  window.addEventListener('resize', () => measure(), { passive: true });
+  window.addEventListener('pageshow', () => measure());
+  reduced.addEventListener('change', () => measure(true));
   measure();
 })();

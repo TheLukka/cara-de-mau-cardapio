@@ -38,8 +38,8 @@
       };
       if (immediate || reduced.matches) restore();
       else {
-        root.classList.add('launch-exiting', 'launch-reveal');
-        setTimeout(restore, 720);
+        root.classList.add('launch-exiting');
+        setTimeout(restore, 400);
       }
     }
 

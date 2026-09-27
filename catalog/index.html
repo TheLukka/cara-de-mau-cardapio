@@ -19,16 +19,11 @@
 </head>
 <body>
   <section class="launch-screen" id="launch-screen" aria-label="Abertura do cardápio">
-    <div class="launch-glow" aria-hidden="true"></div>
     <div class="launch-content">
-      <span class="launch-emblem" aria-hidden="true">✦</span>
       <div class="launch-logo-wrap">
         <img class="launch-logo" src="assets/logo.svg" width="310" height="84" alt="Cara de Mau" fetchpriority="high">
-        <span class="launch-logo-sheen" aria-hidden="true"></span>
       </div>
-      <span class="launch-caption">O MAPA DOS SABORES ESTÁ SE ABRINDO</span>
       <span class="sr-only" role="status">Preparando o cardápio</span>
-      <span class="launch-progress" aria-hidden="true"><span></span></span>
     </div>
     <button class="launch-skip" type="button">Pular abertura <span aria-hidden="true">↗</span></button>
   </section>
@@ -66,7 +61,8 @@
       </div>
     </div>
 
-    <div class="catalog-route" id="sabores" tabindex="-1">
+    <div class="catalog-anchor" id="sabores" tabindex="-1"></div>
+    <div class="catalog-route">
     <div class="catalog-surface">
     <nav class="catalog-nav container" aria-label="Navegação do cardápio">
       <a href="#inicio" aria-label="Cara de Mau, voltar à capa"><img src="assets/logo.svg" width="130" height="56" alt="Cara de Mau"></a>
