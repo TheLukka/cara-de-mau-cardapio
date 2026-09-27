@@ -26,7 +26,7 @@ test('Vercel publica somente o cardápio de consulta com os 120 sabores', async 
   for (const file of ['demo.js', 'engine.js', 'orders.js', 'kitchen.js', 'login.html', 'cozinha.html', 'mesas.html', 'avaliacao.html', 'server/index.js', '.env']) {
     await assert.rejects(access(path.join(root, file)), { code: 'ENOENT' });
   }
-  assert.deepEqual((await readdir(root)).sort(), ['app.js','assets','favorites.js','index.html','menu.js','motion.js','robots.txt','styles.css'].sort());
+  assert.deepEqual((await readdir(root)).sort(), ['app.js','assets','favorites.js','index.html','launch.js','menu.js','motion.js','robots.txt','styles.css'].sort());
 });
 
 test('a página publicada referencia somente assets locais existentes', async () => {
@@ -37,6 +37,9 @@ test('a página publicada referencia somente assets locais existentes', async ()
     await assert.doesNotReject(access(path.join(root, url.pathname.slice(1))), value);
   }
   assert.match(html, /noindex,nofollow/);
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i, 'A CSP da Vercel não permite scripts inline');
+  assert.match(html, /<script src="launch\.js"><\/script>/);
+  assert.match(await read('launch.js'), /readystatechange/);
   assert.match(await read('app.js'), /data-category/);
   assert.match(html, /Favoritos/);
   assert.match(html, /não são pedidos/);
@@ -55,6 +58,8 @@ test('servidor local serve cardápio e assets, mas não rotas de pedidos', async
   const base = `http://127.0.0.1:${server.address().port}`;
   const response = await fetch(base + '/');
   assert.equal(response.status, 200);
+  const config = JSON.parse(await readFile('vercel.json', 'utf8'));
+  for (const { key, value } of config.headers[0].headers) assert.equal(response.headers.get(key), value);
   assert.match(response.headers.get('content-type'), /text\/html/);
   const image = await fetch(base + '/assets/hero.webp');
   assert.equal(image.headers.get('content-type'), 'image/webp');

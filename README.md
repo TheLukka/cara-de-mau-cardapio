@@ -26,7 +26,7 @@ Abra `http://127.0.0.1:4173`. O comando `dev` reconstrói `vercel-dist/` e serve
 
 `npm run verify` confere sintaxe, executa testes dos protótipos preservados e verifica o build estático do cardápio. O GitHub Actions também executa esses checks nos PRs.
 
-`npm run verify` inclui Biome nos fontes do cardápio, Knip para código/dependências não usados, testes unitários e de integração e um contrato que impede rotas de pedido no build estático. `npm run test:e2e` executa Playwright em desktop, celular Chromium e iPhone WebKit; no CI ele instala os dois motores e roda em outro job. `npm run test:coverage` gera relatório LCOV dos testes de favoritos. O envio opcional ao Codecov só é ativado se o responsável configurar `CODECOV_TOKEN` para este repositório privado; não há envio atualmente confirmado. `commitlint` verifica as mensagens dos commits novos em PRs.
+`npm run verify` inclui Biome nos fontes do cardápio, Knip para código/dependências não usados, testes unitários e de integração e um contrato que impede rotas de pedido no build estático. `npm run test:e2e` executa Playwright em desktop, celular Chromium e iPhone WebKit; no CI ele instala os dois motores e roda em outro job. O servidor local aplica os mesmos cabeçalhos de segurança do `vercel.json`, para detectar incompatibilidades antes de publicar. `npm run test:coverage` gera relatório LCOV dos testes de favoritos. O envio opcional ao Codecov só é ativado se o responsável configurar `CODECOV_TOKEN` para este repositório privado; não há envio atualmente confirmado. `commitlint` verifica as mensagens dos commits novos em PRs.
 
 O pacote público `arch-contract` atende projetos TypeScript, mas o cardápio usa JavaScript; aqui o contrato é um teste do artefato publicado. `npm run test:mutation` roda Stryker nos favoritos sob demanda (mais demorado que o check de cada PR). [Observabilidade](docs/OBSERVABILIDADE.md): nenhuma das quatro plataformas foi instalada sem definição de provedor, privacidade e autorização do TI (Issue #8).
 
@@ -34,7 +34,7 @@ O pacote público `arch-contract` atende projetos TypeScript, mas o cardápio us
 
 | Caminho | Função |
 | --- | --- |
-| `catalog/index.html`, `catalog/styles.css`, `catalog/motion.js`, `catalog/app.js`, `catalog/favorites.js` | Interface, animação de abertura/rolagem e favoritos locais |
+| `catalog/index.html`, `catalog/styles.css`, `catalog/motion.js`, `catalog/launch.js`, `catalog/app.js`, `catalog/favorites.js` | Interface, animação de abertura/rolagem e favoritos locais |
 | `public/menu.js` | Nomes, descrições, ingredientes e categorias dos 120 sabores |
 | `public/assets/` | Logotipo, fotografia e fontes locais |
 | `scripts/build-vercel.mjs` | Copia somente os arquivos do cardápio para `vercel-dist/` |
@@ -43,7 +43,7 @@ O pacote público `arch-contract` atende projetos TypeScript, mas o cardápio us
 
 Não edite arquivos gerados em `vercel-dist/` ou `dist/`. O build da Vercel contém uma única página e assets; URLs antigas como `/login`, `/mesas` e `/cozinha` não fazem parte dele.
 
-A abertura mostra a logo em cada navegação comum e recarga, com animação, brilho e botão para pular. Seu controle é inline e independente dos scripts externos: conta pelo menos 2,3 segundos a partir da logo pronta para renderizar, com limite de espera de 3,6 segundos e saída de 720 ms. Links com âncora acessam o conteúdo diretamente. A capa preenche a tela (100dvh) e fica presa durante uma tela de rolagem (100svh): diminui 16% e apaga enquanto a superfície dos sabores surge por cima. Ao concluir, o mesmo cardápio continua em rolagem normal; subir reverte a passagem. Com redução de movimento, a abertura usa uma logo estática breve e as seções ficam em fluxo normal. Telas com menos de 420 px de altura também usam fluxo normal para evitar cortar o conteúdo. A busca e os filtros continuam imediatos; os 120 textos são locais e não precisam de carregamento remoto. A foto principal carrega com prioridade e o logotipo do rodapé usa carregamento tardio.
+A abertura mostra a logo em cada navegação comum e recarga, com animação, brilho e botão para pular. Seu controle (`launch.js`) é um arquivo local carregado antes dos scripts diferidos, compatível com a CSP `script-src 'self'` da Vercel: conta pelo menos 2,3 segundos a partir da logo pronta para renderizar, com limite de espera de 3,6 segundos e saída de 720 ms. Links com âncora acessam o conteúdo diretamente. A capa preenche a tela (100dvh) e fica presa durante uma tela de rolagem (100svh): diminui 16% e apaga enquanto a superfície dos sabores surge por cima. Ao concluir, o mesmo cardápio continua em rolagem normal; subir reverte a passagem. Com redução de movimento, a abertura usa uma logo estática breve e as seções ficam em fluxo normal. Telas com menos de 420 px de altura também usam fluxo normal para evitar cortar o conteúdo. A busca e os filtros continuam imediatos; os 120 textos são locais e não precisam de carregamento remoto. A foto principal carrega com prioridade e o logotipo do rodapé usa carregamento tardio.
 
 ## Conteúdo e origem
 

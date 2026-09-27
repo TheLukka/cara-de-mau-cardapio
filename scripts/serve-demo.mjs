@@ -12,6 +12,9 @@ const types = {
 };
 
 export async function createDemoServer(root = path.resolve('vercel-dist')) {
+  // Exercise the same security policy locally and in E2E as on Vercel.
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const headers = config.headers.find(rule => rule.source === '/(.*)').headers;
   const assets = new Map();
   async function collect(directory) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -28,7 +31,7 @@ export async function createDemoServer(root = path.resolve('vercel-dist')) {
   }
   await collect(root);
   return http.createServer((request, response) => {
-    response.setHeader('X-Content-Type-Options', 'nosniff');
+    for (const { key, value } of headers) response.setHeader(key, value);
     response.setHeader('Cache-Control', 'no-store');
     if (!['GET', 'HEAD'].includes(request.method)) {
       response.writeHead(405, { Allow: 'GET, HEAD' }); response.end(); return;

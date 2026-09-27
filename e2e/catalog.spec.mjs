@@ -12,6 +12,7 @@ test('guarda e remove um sabor, persistindo após recarregar', async ({ page }) 
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/#sabores');
+  await expect.poll(() => opacity(page.locator('.catalog-surface'))).toBe(1);
   await expect(page.locator('.pizza-card:visible')).toHaveCount(120);
   const first = page.locator('.pizza-card').first();
   const name = await first.locator('h3').innerText();
@@ -30,6 +31,7 @@ test('guarda e remove um sabor, persistindo após recarregar', async ({ page }) 
 
 test('busca e categorias não se tornam pedidos', async ({ page }) => {
   await page.goto('/#sabores');
+  await expect.poll(() => opacity(page.locator('.catalog-surface'))).toBe(1);
   await page.getByRole('searchbox').fill('camarão');
   await expect(page.locator('.pizza-card:visible')).toHaveCount(2);
   await page.getByRole('button', { name: /Limpar filtros/ }).click();
@@ -55,7 +57,8 @@ test('redução de movimento mantém a logo estática e a navegação acessível
 });
 
 test('abertura anima a logo em nova visita e ao recarregar', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
+  expect(response.headers()['content-security-policy']).toContain("script-src 'self';");
   await expect(page.locator('#launch-screen')).toBeVisible();
   await expect.poll(() => opacity(page.locator('.launch-logo-wrap'))).toBeGreaterThan(0.5);
   expect(await page.locator('.launch-logo').evaluate(element => getComputedStyle(element).animationName)).toBe('launch-breathe');
