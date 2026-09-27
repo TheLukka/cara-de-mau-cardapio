@@ -198,8 +198,10 @@ a{color:inherit}
 .catalog-anchor{height:0;outline:none}
 .scene-ready .catalog-anchor{position:absolute;top:var(--scene-runway);width:100%}
 .catalog-route{position:relative;z-index:3}
+.scene-ready .catalog-route{pointer-events:none}
 .catalog-surface{min-height:var(--scene-height);background:var(--paper);overflow:clip}
 .scene-ready .catalog-surface{position:sticky;top:0;opacity:0}
+.scene-ready .catalog-surface:not([inert]){pointer-events:auto}
 .catalog-surface[inert]{pointer-events:none}
 /* The in-flow spacer lets even a tall sticky catalog stay at top:0 for one
    runway. After that it scrolls normally, without JS counter-translation. */
