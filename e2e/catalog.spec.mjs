@@ -127,6 +127,7 @@ test('rolagem sobrepõe os sabores enquanto a capa diminui e apaga; subir revert
   const cover = page.locator('.landing-scene');
   const catalog = page.locator('.catalog-surface');
   const end = await page.locator('#sabores').evaluate(element => element.offsetTop);
+  expect(await page.locator('.landing-track').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
   await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end * 0.6);
   await expect.poll(() => opacity(cover)).toBeLessThan(0.5);
   expect(await opacity(cover)).toBeGreaterThan(0.1);

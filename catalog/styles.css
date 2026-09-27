@@ -188,7 +188,7 @@ a{color:inherit}
 .landing-track{position:relative;background:var(--night)}
 .scene-ready #inicio{display:grid;align-items:start;overflow-anchor:none}
 .scene-ready .landing-track,.scene-ready .catalog-route{grid-area:1/1;align-self:start;min-width:0}
-.scene-ready .landing-track{height:calc(var(--scene-height) + var(--scene-runway));z-index:2;pointer-events:none}
+.scene-ready .landing-track{height:calc(var(--scene-height) + var(--scene-runway));z-index:2;pointer-events:none;background:transparent}
 .scene-ready .landing-pin{position:sticky;top:0;height:var(--scene-height);overflow:hidden;background:var(--night);will-change:opacity}
 .scene-ready .landing-scene{height:100%;min-height:0;will-change:transform,opacity}
 .scene-ready .landing-scene:not([inert]){pointer-events:auto}
