@@ -24,7 +24,7 @@
     // Native timelines keep the visual progress on the browser's scroll clock.
     // Both fades are viewport-sized. Revealing the opaque catalog beneath a
     // fading cover gives the same crossfade without compositing a 120-card
-    // translucent surface (an expensive first frame in mobile WebKit).
+    // translucent surface. Keep compositing bounded on mobile devices.
     if (!nativeTimeline) {
       const outgoing = ease(progress);
       cover.style.opacity = (1 - outgoing).toFixed(4);
