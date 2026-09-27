@@ -94,3 +94,38 @@ test('amostra leve da rolagem pelo botão sem forçar cálculo de estilo', async
   expect(frames.filter(frame => frame.y > 5 && frame.y < end - 5).length).toBeGreaterThan(3);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(end);
 });
+
+test('diagnóstico WebKit: âncora simples, catálogo em fluxo e scroll explícito', async ({ page, browserName }) => {
+  test.skip(browserName !== 'webkit', 'Diagnóstico da pausa exclusiva do WebKit');
+  for (const variant of ['plain-anchor', 'normal-flow', 'explicit-scroll']) {
+    if (variant === 'plain-anchor') {
+      await page.setContent('<style>html{scroll-behavior:smooth}body{margin:0}section{height:100vh}</style><section><a class="hero-cta" href="#sabores">Conhecer os sabores</a></section><div id="sabores" tabindex="-1"></div><section>Sabores</section>');
+    } else {
+      if (variant === 'normal-flow') await page.route('**/motion.js', route => route.abort());
+      else await page.unroute('**/motion.js');
+      await openCover(page);
+    }
+    const end = await page.locator('#sabores').evaluate(element => element.offsetTop);
+    const recording = page.evaluate(({ variant, end }) => new Promise(resolve => {
+      const frames = [];
+      let started;
+      function sample() {
+        frames.push({ time: Math.round(performance.now() - started), y: scrollY });
+        if (performance.now() - started < 1000) requestAnimationFrame(sample);
+        else resolve({ variant, end, frames });
+      }
+      const cta = document.querySelector('.hero-cta');
+      cta.addEventListener('click', event => {
+        if (variant === 'explicit-scroll') {
+          event.preventDefault();
+          scrollTo({ top: end, behavior: 'smooth' });
+        }
+        started = performance.now();
+        requestAnimationFrame(sample);
+      }, { once: true });
+    }), { variant, end });
+    await page.locator('.hero-cta').click();
+    const result = await recording;
+    console.log(JSON.stringify({ diagnostic: true, ...result }));
+  }
+});
