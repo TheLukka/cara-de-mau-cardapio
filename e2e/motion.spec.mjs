@@ -20,6 +20,7 @@ for (const fallback of [false, true]) {
     const end = await page.locator('#sabores').evaluate(element => element.offsetTop);
     const recording = page.evaluate(() => new Promise(resolve => {
       const catalog = document.querySelector('.catalog-surface');
+      const sheet = document.querySelector('.catalog-window');
       const cover = document.querySelector('.landing-scene');
       const pin = document.querySelector('.landing-pin');
       const frames = [];
@@ -33,9 +34,9 @@ for (const fallback of [false, true]) {
           time: Math.round(performance.now() - started),
           y: scrollY,
           top: catalog.getBoundingClientRect().top,
-          incoming: 1 - Number(getComputedStyle(cover).opacity),
+          incoming: 1 - Math.max(0, sheet.getBoundingClientRect().top) / (innerHeight + 64),
           catalogOpacity: Number(getComputedStyle(catalog).opacity),
-          catalogHeight: catalog.offsetHeight,
+          catalogHeight: sheet.offsetHeight,
           fadeHeight: pin.offsetHeight,
           viewportHeight: innerHeight,
           outgoing: Number(getComputedStyle(cover).opacity),
@@ -64,7 +65,11 @@ for (const fallback of [false, true]) {
       expect(frame.catalogOpacity).toBe(1);
       expect(frame.fadeHeight).toBeLessThanOrEqual(frame.viewportHeight + 1);
       if (frame.y < end) expect(frame.catalogHeight).toBeLessThanOrEqual(frame.viewportHeight + 1);
-      expect(Math.abs(frame.top - Math.min(0, end - frame.y))).toBeLessThan(2);
+      if (frame.y >= end) expect(Math.abs(frame.top - (end - frame.y))).toBeLessThan(2);
+      else {
+        expect(frame.top).toBeGreaterThanOrEqual(-1);
+        expect(frame.top).toBeLessThanOrEqual(frame.viewportHeight + 65);
+      }
       if (!index) continue;
       expect(frame.y).toBeGreaterThanOrEqual(frames[index - 1].y - 1);
       expect(frame.incoming).toBeGreaterThanOrEqual(frames[index - 1].incoming - 0.04);

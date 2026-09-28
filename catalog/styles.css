@@ -63,6 +63,9 @@ a{color:inherit}
 .overline-mark{font-size:1.35rem;color:var(--gold)}
 .hero h1{font-family:var(--serif);font-size:clamp(3.25rem,5.5vw,5.6rem);line-height:1.13;font-weight:500;letter-spacing:-.055em;margin:0 0 22px;text-wrap:balance}
 .hero h1 em{color:var(--gold);font-style:normal}
+.hero-title-line{display:block;transform-origin:0 50%}
+.voyage-compass{display:none;position:absolute;right:9%;top:9%;width:clamp(240px,40vw,540px);aspect-ratio:1;color:var(--gold);opacity:0;pointer-events:none}
+.voyage-compass svg{display:block;width:100%;height:100%;stroke:currentColor;stroke-width:1}
 .hero-lead{font-size:1.08rem;line-height:1.7;max-width:520px;color:#e3d3c3;margin:0 0 34px}
 .hero-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;min-height:54px;padding:15px 21px;background:var(--gold);color:var(--night);font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
 .hero-cta:hover{background:#e9c88d;transform:translateY(-2px)}
@@ -209,14 +212,16 @@ a{color:inherit}
 :root{--scene-height:100vh;--scene-runway:100vh}
 @supports(height:100svh){:root{--scene-height:100svh;--scene-runway:100svh}}
 #inicio{position:relative}
-.landing-scene{display:flex;flex-direction:column;min-height:var(--scene-height);background:var(--night);transform-origin:50% 45%}
+.landing-scene{display:flex;flex-direction:column;min-height:var(--scene-height);background:var(--night)}
 .landing-track{position:relative;background:var(--night)}
 .scene-ready #inicio{display:grid;align-items:start;overflow-anchor:none}
 .scene-ready .landing-track,.scene-ready .catalog-route{grid-area:1/1;align-self:start;min-width:0}
 .scene-ready .landing-track{height:calc(var(--scene-height) + var(--scene-runway));z-index:2;pointer-events:none;background:transparent}
 .scene-ready .landing-pin{position:sticky;top:0;height:var(--scene-height);overflow:hidden}
-.scene-ready .landing-scene{height:100%;min-height:0;will-change:transform,opacity}
+.scene-ready .landing-scene{height:100%;min-height:0}
 .scene-ready .landing-scene:not([inert]){pointer-events:auto}
+.scene-ready .hero-inner{position:relative;z-index:1}
+.scene-ready .voyage-compass{display:block}
 .hero-scroll{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--gold-pale);white-space:nowrap;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;min-height:28px}
 .hero-scroll>span:last-child{font-size:1rem;animation:scroll-cue 1.8s ease-in-out infinite}
 .scroll-line{width:42px;height:1px;background:#d6ac6870}
@@ -224,9 +229,10 @@ a{color:inherit}
 .catalog-anchor{height:0;outline:none}
 .scene-ready .catalog-anchor{position:absolute;top:var(--scene-runway);width:100%}
 .catalog-route{position:relative;z-index:3}
-.scene-ready .catalog-route{z-index:1;pointer-events:none}
+.scene-ready .catalog-route{z-index:3;pointer-events:none}
 .catalog-surface{min-height:var(--scene-height);background:var(--paper);overflow:clip}
-.scene-ready .catalog-surface{position:sticky;top:0;height:var(--scene-height);contain:paint}
+.scene-ready .catalog-window{position:sticky;top:0;height:var(--scene-height);overflow:clip;contain:paint;background:var(--paper);border-radius:30px 30px 0 0;box-shadow:0 -12px 44px #0005}
+.scene-ready .catalog-window::before{content:"";position:absolute;inset:0 30px auto;height:2px;z-index:1;background:linear-gradient(90deg,transparent,#b38b50,transparent);pointer-events:none}
 .scene-ready .catalog-surface:not([inert]){pointer-events:auto}
 .catalog-surface[inert]{pointer-events:none}
 /* Clip the sticky surface to one viewport, then release it into normal flow.
@@ -234,9 +240,30 @@ a{color:inherit}
 .scene-ready .catalog-route::after{content:"";display:block;height:var(--scene-runway)}
 .scene-ready.catalog-entered .catalog-route{padding-top:var(--scene-runway)}
 .scene-ready.catalog-entered .catalog-route::after{display:none}
-.scene-ready.catalog-entered .catalog-surface{position:relative;top:auto;height:auto}
-.scene-native .landing-scene{animation:cover-away 1s cubic-bezier(.33333,0,.66667,1) both;animation-timeline:scroll(root block);animation-range:0px var(--scene-runway)}
-@keyframes cover-away{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.84)}}
+.scene-ready.catalog-entered .catalog-window{position:relative;top:auto;height:auto;contain:none;animation:none;transform:none;will-change:auto}
+/* One choreography, driven by CSS scroll timelines or a paused-animation fallback.
+   The incoming sheet is clipped to one screen. Never transform the full menu. */
+.scene-ready .scene-motion{animation-duration:1s;animation-timing-function:cubic-bezier(.33333,0,.66667,1);animation-fill-mode:both;animation-play-state:paused}
+.scene-native .scene-motion{animation-play-state:running;animation-timeline:scroll(root block);animation-range:0px var(--scene-runway)}
+.scene-ready .landing-scene{animation-name:voyage-cover}
+.scene-ready .site-header{animation-name:voyage-header}
+.scene-ready .hero-photo img{animation-name:voyage-photo}
+.scene-ready .hero-copy{animation-name:voyage-copy}
+.scene-ready .hero-title-line:first-child{animation-name:voyage-title-first}
+.scene-ready .hero-title-line:last-child{animation-name:voyage-title-last}
+.scene-ready .hero-scroll{animation-name:voyage-cue}
+.scene-ready .voyage-compass{animation-name:voyage-compass}
+.scene-ready .catalog-window{animation-name:voyage-sheet}
+.scene-ready:not(.catalog-entered) :is(.hero-photo img,.hero-copy,.catalog-window){will-change:transform}
+@keyframes voyage-cover{0%,55%{opacity:1}100%{opacity:0}}
+@keyframes voyage-header{0%{opacity:1;transform:translateY(0)}45%,100%{opacity:0;transform:translateY(-24px)}}
+@keyframes voyage-photo{0%{transform:translateY(0) scale(1)}100%{transform:translateY(6%) scale(1.2)}}
+@keyframes voyage-copy{0%{opacity:1;transform:translateY(0)}18%{opacity:1}65%,100%{opacity:0;transform:translateY(calc(var(--scene-height) * -.13))}}
+@keyframes voyage-title-first{0%{transform:translateX(0) rotate(0)}75%,100%{transform:translateX(-18%) rotate(-2deg)}}
+@keyframes voyage-title-last{0%{transform:translateX(0) rotate(0)}75%,100%{transform:translateX(10%) rotate(1deg)}}
+@keyframes voyage-cue{0%{opacity:1}18%,100%{opacity:0}}
+@keyframes voyage-compass{0%{opacity:0;transform:translateY(12%) rotate(-35deg) scale(.88)}22%{opacity:.2}55%{opacity:.45}100%{opacity:0;transform:translateY(-12%) rotate(25deg) scale(1.06)}}
+@keyframes voyage-sheet{0%,6%{transform:translateY(calc(100% + 64px))}100%{transform:translateY(0)}}
 .catalog-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:88px;border-bottom:1px solid var(--line)}
 .catalog-nav>a:first-child{display:flex;align-items:center;min-height:60px}
 .catalog-nav img{display:block;width:130px;height:auto;max-height:48px;filter:brightness(.15)}
@@ -244,6 +271,8 @@ a{color:inherit}
 .back-to-cover span{color:var(--wine);font-size:1.2rem}
 .catalog-surface .menu-section{padding-top:42px}
 @media(max-width:700px){
+  .scene-ready .catalog-window{border-radius:24px 24px 0 0}
+  .voyage-compass{right:-16%;top:2%;width:82vw}
   .catalog-nav{min-height:76px}
   .catalog-nav img{width:116px}
   .catalog-surface .menu-section{padding-top:30px}

@@ -5,6 +5,7 @@
   const cover = document.querySelector('.landing-scene');
   const catalog = document.querySelector('.catalog-surface');
   const catalogRoute = document.querySelector('.catalog-route');
+  const motionElements = document.querySelectorAll('.scene-motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const nativeTimeline = CSS.supports('animation-timeline: scroll(root block)') && CSS.supports('animation-range: 0px 1px');
   let enabled = false;
@@ -13,9 +14,18 @@
   let lastProgress = -1;
   let frame = 0;
   let navigation = null;
+  let animations = [];
 
   const clamp = value => Math.min(1, Math.max(0, value));
   const ease = value => value * value * (3 - 2 * value);
+
+  function collectAnimations() {
+    // Use exactly the same CSS choreography in browsers without scroll timelines.
+    // Only collect on setup and when releasing/re-pinning the catalog, never
+    // measure the 120-card list on scroll frames.
+    animations = nativeTimeline ? [] : Array.from(motionElements).flatMap(element =>
+      element.getAnimations().filter(animation => animation.animationName?.startsWith('voyage-')));
+  }
 
   function finishNavigation(target) {
     const hash = `#${target.id}`;
@@ -29,7 +39,7 @@
     if (!enabled) return;
     let destination = null;
     if (navigation) {
-      const elapsed = clamp((now - navigation.started) / 740);
+      const elapsed = clamp((now - navigation.started) / 900);
       window.scrollTo({ top: navigation.from + (navigation.to - navigation.from) * ease(elapsed), behavior: 'instant' });
       if (elapsed === 1) {
         destination = navigation.target;
@@ -39,16 +49,15 @@
     const progress = clamp(window.scrollY / distance);
     if (progress !== lastProgress) {
       lastProgress = progress;
-      root.classList.toggle('catalog-entered', progress >= 1);
-      // One viewport-sized layer fades and scales. The opaque catalog below
-      // needs neither nested alpha layers nor a translucent 120-card list.
-      if (!nativeTimeline) {
-        const outgoing = ease(progress);
-        cover.style.opacity = (1 - outgoing).toFixed(4);
-        cover.style.transform = `scale(${(1 - outgoing * 0.16).toFixed(4)})`;
+      const entered = progress >= 1;
+      if (root.classList.contains('catalog-entered') !== entered) {
+        root.classList.toggle('catalog-entered', entered);
+        collectAnimations();
       }
-      const inCatalog = progress > 0.55;
-      if (cover.inert !== inCatalog) cover.inert = inCatalog;
+      for (const animation of animations) animation.currentTime = progress * 1000;
+      const inCatalog = progress > 0.65;
+      const leavingCover = progress > 0.3;
+      if (cover.inert !== leavingCover) cover.inert = leavingCover;
       if (catalog.inert === inCatalog) catalog.inert = !inCatalog;
     }
     if (destination) finishNavigation(destination);
@@ -60,8 +69,7 @@
   }
 
   function reserveCatalogHeight() {
-    // Reserve the full document height while only a viewport-sized catalog
-    // window is sticky. Read on content resize, never on scroll frames.
+    // Only the clipped viewport window moves; the full catalog stays opaque.
     if (enabled) catalogRoute.style.minHeight = `${catalog.scrollHeight + distance}px`;
     else catalogRoute.style.removeProperty('min-height');
   }
@@ -76,7 +84,12 @@
     event.preventDefault();
     const target = document.querySelector(link.getAttribute('href'));
     const to = target.id === 'sabores' ? distance : 0;
-    if (Math.abs(scrollY - to) < 1) finishNavigation(target);
+    if (event.detail === 0 || Math.abs(scrollY - to) < 1) {
+      cancelNavigation();
+      window.scrollTo({ top: to, behavior: 'instant' });
+      render();
+      finishNavigation(target);
+    }
     else {
       // A consistent button journey; touch/wheel scrolling remains native.
       navigation = { from: scrollY, to, target, started: performance.now() };
@@ -98,6 +111,7 @@
     root.style.setProperty('--scene-runway', `${distance}px`);
     root.classList.toggle('scene-ready', enabled);
     root.classList.toggle('scene-native', enabled && nativeTimeline);
+    collectAnimations();
     lastProgress = -1;
     if (enabled) {
       render();

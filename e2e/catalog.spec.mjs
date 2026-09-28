@@ -7,7 +7,11 @@ async function openCover(page) {
 }
 
 const opacity = locator => locator.evaluate(element => Number(getComputedStyle(element).opacity));
-const reveal = page => page.locator('.landing-scene').evaluate(element => document.documentElement.classList.contains('scene-ready') ? 1 - Number(getComputedStyle(element).opacity) : 1);
+const reveal = page => page.locator('.catalog-window').evaluate(element => {
+  if (!document.documentElement.classList.contains('scene-ready')) return 1;
+  const runway = document.querySelector('#sabores').offsetTop;
+  return Math.max(0, Math.min(1, 1 - element.getBoundingClientRect().top / (runway + 64)));
+});
 
 test('guarda e remove um sabor, persistindo após recarregar', async ({ page }) => {
   const errors = [];
@@ -129,22 +133,29 @@ test('capa preenche a tela sem revelar faixa do cardápio, inclusive em tela peq
   }
 });
 
-test('rolagem sobrepõe os sabores enquanto a capa diminui e apaga; subir reverte', async ({ page }) => {
+test('rolagem separa as camadas da capa e ergue o mapa; subir reverte', async ({ page }) => {
   await openCover(page);
   const cover = page.locator('.landing-scene');
   const catalog = page.locator('.catalog-surface');
   const end = await page.locator('#sabores').evaluate(element => element.offsetTop);
   expect(await page.locator('.landing-track').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
-  await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end * 0.6);
-  await expect.poll(() => opacity(cover)).toBeLessThan(0.5);
-  expect(await opacity(cover)).toBeGreaterThan(0.1);
+  await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end * 0.35);
+  await expect.poll(() => reveal(page)).toBeGreaterThan(0.1);
+  const layers = await page.evaluate(() => {
+    const matrix = selector => new DOMMatrixReadOnly(getComputedStyle(document.querySelector(selector)).transform);
+    return { photoScale: matrix('.hero-photo img').a, firstX: matrix('.hero-title-line:first-child').e, lastX: matrix('.hero-title-line:last-child').e };
+  });
+  expect(layers.photoScale).toBeGreaterThan(1.01);
+  expect(layers.firstX).toBeLessThan(-5);
+  expect(layers.lastX).toBeGreaterThan(5);
+  expect(await opacity(page.locator('.voyage-compass'))).toBeGreaterThan(0);
+  expect(await cover.evaluate(element => element.getBoundingClientRect().width / innerWidth)).toBeCloseTo(1, 1);
+  await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end * 0.7);
   await expect.poll(() => reveal(page)).toBeGreaterThan(0.4);
   expect(await reveal(page)).toBeLessThan(0.9);
-  const width = await cover.evaluate(element => element.getBoundingClientRect().width / innerWidth);
-  expect(width).toBeLessThan(0.95);
   const catalogTop = await catalog.evaluate(element => element.getBoundingClientRect().top);
-  expect(catalogTop).toBeGreaterThanOrEqual(0);
-  expect(catalogTop).toBeLessThan(60);
+  expect(catalogTop).toBeGreaterThan(0);
+  expect(catalogTop).toBeLessThan(end * 0.5);
   expect(await page.evaluate(() => Boolean(document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('.catalog-surface')))).toBe(true);
 
   await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end + 200);
@@ -170,10 +181,11 @@ test('mudanças de altura não mudam a âncora durante a transição nem ao usar
   await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), end * 0.6);
   await expect.poll(() => reveal(page)).toBeGreaterThan(0.4);
   const initialOpacity = await reveal(page);
+  const initialTop = await catalog.evaluate(element => element.getBoundingClientRect().top);
   for (const height of [size.height - 90, size.height]) {
     await page.setViewportSize({ width: size.width, height });
     expect(await page.locator('#sabores').evaluate(element => element.offsetTop)).toBe(end);
-    expect(await catalog.evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(0, 0);
+    expect(await catalog.evaluate(element => element.getBoundingClientRect().top)).toBeCloseTo(initialTop, 0);
     expect(await reveal(page)).toBeCloseTo(initialOpacity, 2);
   }
   await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), end);
@@ -195,15 +207,24 @@ test('fallback sem timeline nativa mantém as camadas estáveis em ambas as dire
   await openCover(page);
   expect(await page.locator('html').evaluate(element => element.classList.contains('scene-native'))).toBe(false);
   const end = await page.locator('#sabores').evaluate(element => element.offsetTop);
+  const positions = new Map();
   for (const progress of [0.2, 0.4, 0.7, 1, 1.2, 0.7, 0.4, 0]) {
     await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), end * progress);
-    const incoming = Math.max(0, Math.min(1, progress));
-    const expectedOpacity = incoming * incoming * (3 - 2 * incoming);
-    await expect.poll(async () => Math.abs(await reveal(page) - expectedOpacity)).toBeLessThan(0.005);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const geometry = await page.locator('.catalog-surface').evaluate(element => ({ top: element.getBoundingClientRect().top, transform: getComputedStyle(element).transform }));
     expect(geometry.transform).toBe('none');
-    expect(Math.abs(geometry.top - Math.min(0, end * (1 - progress)))).toBeLessThan(2);
+    if (positions.has(progress)) expect(geometry.top).toBeCloseTo(positions.get(progress), 0);
+    positions.set(progress, geometry.top);
+    if (progress >= 1) {
+      expect(Math.abs(geometry.top - end * (1 - progress))).toBeLessThan(2);
+      expect(await page.locator('.catalog-window').evaluate(element => getComputedStyle(element).transform)).toBe('none');
+    } else if (progress > 0) {
+      expect(geometry.top).toBeGreaterThan(0);
+      expect(geometry.top).toBeLessThan(end + 64);
+    } else await expect.poll(() => reveal(page)).toBe(0);
   }
+  expect(positions.get(0.2)).toBeGreaterThan(positions.get(0.4));
+  expect(positions.get(0.4)).toBeGreaterThan(positions.get(0.7));
 });
 
 test('links diretos, retorno à capa e atalho de teclado chegam aos sabores', async ({ page }) => {
