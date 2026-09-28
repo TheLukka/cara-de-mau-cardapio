@@ -83,6 +83,8 @@ a{color:inherit}
 .pizza-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .pizza-card{min-width:0;min-height:300px;display:flex;flex-direction:column;background:var(--white);border:1px solid #d8cbb7;position:relative;overflow:hidden;contain:layout paint;box-shadow:0 4px 15px #3d23100a;transition:transform .2s,box-shadow .2s,border-color .2s}
 .pizza-card[hidden]{display:none}
+.pizza-card[data-offscreen]{opacity:0}
+.pizza-card[data-offscreen]:focus-within{opacity:1}
 .pizza-card:hover{transform:translateY(-3px);border-color:#be9b69;box-shadow:0 12px 25px #3d231017}
 .pizza-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#933c3c}
 .pizza-card.veg:before{background:#687c56}

@@ -16,6 +16,7 @@ test('guarda e remove um sabor, persistindo após recarregar', async ({ page }) 
   await expect.poll(() => reveal(page)).toBe(1);
   await expect(page.locator('.pizza-card:visible')).toHaveCount(120);
   const first = page.locator('.pizza-card').first();
+  await expect.poll(() => opacity(first)).toBe(1);
   const name = await first.locator('h3').innerText();
   await first.getByRole('button', { name: `Adicionar ${name} aos favoritos` }).click();
   await expect(page.locator('#favorite-count')).toHaveText('1');
@@ -147,6 +148,7 @@ test('rolagem sobrepõe os sabores enquanto a capa diminui e apaga; subir revert
   await expect(page.locator('.pizza-card:visible')).toHaveCount(120);
   await page.locator('.pizza-card').last().scrollIntoViewIfNeeded();
   await expect(page.locator('.pizza-card').last()).toBeInViewport();
+  await expect.poll(() => opacity(page.locator('.pizza-card').last())).toBe(1);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect.poll(() => opacity(cover)).toBe(1);
   await expect.poll(() => reveal(page)).toBe(0);
