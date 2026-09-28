@@ -39,7 +39,7 @@
       if (immediate || reduced.matches) restore();
       else {
         root.classList.add('launch-exiting');
-        setTimeout(restore, 400);
+        setTimeout(restore, 720);
       }
     }
 
@@ -57,7 +57,7 @@
         root.classList.add('launch-started');
         requestAnimationFrame(() => requestAnimationFrame(() => {
           const ready = Promise.all([parsed, decode(document.querySelector('.hero-photo img'))]);
-          Promise.all([wait(reduced.matches ? 650 : 2300), Promise.race([ready, wait(3600)])]).then(() => release());
+          Promise.all([wait(reduced.matches ? 650 : 3300), Promise.race([ready, wait(3600)])]).then(() => release());
         }));
       });
     }

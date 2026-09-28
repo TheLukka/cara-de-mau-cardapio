@@ -19,11 +19,16 @@
 </head>
 <body>
   <section class="launch-screen" id="launch-screen" aria-label="Abertura do cardápio">
+    <div class="launch-glow" aria-hidden="true"></div>
     <div class="launch-content">
+      <span class="launch-emblem" aria-hidden="true">✦</span>
       <div class="launch-logo-wrap">
         <img class="launch-logo" src="assets/logo.svg" width="310" height="84" alt="Cara de Mau" fetchpriority="high">
+        <span class="launch-logo-sheen" aria-hidden="true"></span>
       </div>
+      <span class="launch-caption">O MAPA DOS SABORES ESTÁ SE ABRINDO</span>
       <span class="sr-only" role="status">Preparando o cardápio</span>
+      <span class="launch-progress" aria-hidden="true"><span></span></span>
     </div>
     <button class="launch-skip" type="button">Pular abertura <span aria-hidden="true">↗</span></button>
   </section>

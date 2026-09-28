@@ -59,22 +59,24 @@ test('redução de movimento mantém a logo estática e a navegação acessível
 });
 
 test('abertura anima a logo em nova visita e ao recarregar', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.openingTimes = {};
+    new MutationObserver(() => {
+      const classes = document.documentElement?.classList;
+      if (classes?.contains('launch-started') && window.openingTimes.started === undefined) window.openingTimes.started = performance.now();
+      if (classes?.contains('launch-exiting') && window.openingTimes.exiting === undefined) window.openingTimes.exiting = performance.now();
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  });
   const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
   expect(response.headers()['content-security-policy']).toContain("script-src 'self';");
   await expect(page.locator('#launch-screen')).toBeVisible();
-  await expect.poll(() => opacity(page.locator('.launch-logo'))).toBeGreaterThan(0.5);
-  expect(await page.locator('.launch-logo').evaluate(element => getComputedStyle(element).animationName)).toBe('launch-pulse');
-  await expect(page.locator('.launch-glow, .launch-emblem, .launch-logo-sheen, .launch-caption, .launch-progress')).toHaveCount(0);
-  const pulse = await page.locator('.launch-logo').evaluate(element => ({
-    frames: element.getAnimations()[0].effect.getKeyframes().map(frame => frame.opacity),
-    filter: getComputedStyle(element).filter,
-    transform: getComputedStyle(element).transform
-  }));
-  expect(pulse.frames).toEqual(['0.12', '1', '0.12']);
-  expect(pulse.filter).toBe('none');
-  expect(pulse.transform).toBe('none');
+  await expect.poll(() => opacity(page.locator('.launch-logo-wrap'))).toBeGreaterThan(0.5);
+  expect(await page.locator('.launch-logo').evaluate(element => getComputedStyle(element).animationName)).toBe('launch-breathe');
+  await expect(page.locator('.launch-glow, .launch-emblem, .launch-logo-sheen, .launch-caption, .launch-progress')).toHaveCount(5);
+  await expect(page.locator('.launch-caption')).toHaveText('O MAPA DOS SABORES ESTÁ SE ABRINDO');
   expect(await page.locator('#site-content').evaluate(element => element.inert)).toBe(true);
   await expect(page.locator('#launch-screen')).toBeHidden();
+  expect(await page.evaluate(() => window.openingTimes.exiting - window.openingTimes.started)).toBeGreaterThanOrEqual(3290);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('#launch-screen')).toBeVisible();
   await page.getByRole('button', { name: /Pular abertura/ }).click();
