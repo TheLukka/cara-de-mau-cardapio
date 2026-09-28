@@ -49,6 +49,8 @@ A capa e os sabores compartilham uma célula de grid, com posicionamento sticky 
 
 Com redução de movimento, a abertura usa uma logo estática breve e as seções ficam em fluxo normal. Telas inicialmente menores que 420 px de altura também usam fluxo normal para evitar cortar o conteúdo. A busca e os filtros continuam imediatos; os 120 textos são locais e não precisam de carregamento remoto. A foto principal carrega com prioridade, sem filtros raster em tempo real, e o logotipo do rodapé usa carregamento tardio. Um IntersectionObserver evita pintar cards distantes da tela: preserva suas dimensões reais, conteúdo e acessibilidade, sem alturas estimadas ou remoção de sabores. O foco revela o card imediatamente; sem suporte ao observador todos permanecem visíveis. Os testes E2E amostram o percurso do botão, verificam geometria/opacity, simulação de barras/teclado e fallback, além dos estados finais. Emulação não substitui a avaliação de fluidez em um iPhone físico.
 
+A saída do loading volta a iniciar as animações da capa: fotografia com aproximação suave e textos/botão com entrada em sequência. O disparo ocorre quando a capa é descoberta, inclusive ao pular a abertura. Com redução de movimento, esses efeitos permanecem desativados. Os efeitos não deixam transformações persistentes que disputem o hover do botão.
+
 ## Conteúdo e origem
 
 Os nomes, descrições tradicionais e ingredientes dos 120 sabores foram preservados do site fornecido por Lukka, [cara-de-mau-cardapio.vercel.app](https://cara-de-mau-cardapio.vercel.app/) (consultado em 19/09/2026). O [cardápio oficial de referência](https://sabores.carademau.com.br/) é indicado no rodapé. Ainda não houve auditoria completa entre esses registros e a disponibilidade atual; confirme com a equipe.

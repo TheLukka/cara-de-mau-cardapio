@@ -75,8 +75,12 @@ test('abertura anima a logo em nova visita e ao recarregar', async ({ page }) =>
   await expect(page.locator('.launch-glow, .launch-emblem, .launch-logo-sheen, .launch-caption, .launch-progress')).toHaveCount(5);
   await expect(page.locator('.launch-caption')).toHaveText('O MAPA DOS SABORES ESTÁ SE ABRINDO');
   expect(await page.locator('#site-content').evaluate(element => element.inert)).toBe(true);
-  await expect(page.locator('#launch-screen')).toBeHidden();
+  // Logo decoding (up to 800 ms), resources (up to 3.6 s), two paint frames
+  // and the 720 ms exit may exceed Playwright's default five-second wait.
+  await expect(page.locator('#launch-screen')).toBeHidden({ timeout: 7000 });
   expect(await page.evaluate(() => window.openingTimes.exiting - window.openingTimes.started)).toBeGreaterThanOrEqual(3290);
+  expect(await page.locator('.hero-photo').evaluate(element => getComputedStyle(element).animationName)).toBe('scene-enter');
+  expect(await page.locator('.hero-copy h1').evaluate(element => getComputedStyle(element).animationName)).toBe('copy-enter');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('#launch-screen')).toBeVisible();
   await page.getByRole('button', { name: /Pular abertura/ }).click();

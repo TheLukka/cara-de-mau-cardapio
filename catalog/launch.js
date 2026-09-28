@@ -28,6 +28,8 @@
       document.removeEventListener('visibilitychange', begin);
       const restore = () => {
         const focusCover = document.activeElement === skip;
+        // Start the cover entrance when it is actually uncovered, including Skip.
+        root.classList.toggle('launch-reveal', !reduced.matches);
         root.classList.remove('launch-pending', 'launch-started', 'launch-exiting');
         content.inert = false;
         if (focusCover) {
