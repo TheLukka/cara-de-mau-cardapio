@@ -212,3 +212,16 @@ test('links diretos, retorno à capa e atalho de teclado chegam aos sabores', as
   await page.getByRole('searchbox').fill('chocolate');
   await expect(page.locator('#results-count')).not.toHaveText('120 sabores encontrados');
 });
+
+test('Escape interrompe a navegação animada sem prender a rolagem', async ({ page }) => {
+  await openCover(page);
+  await page.getByRole('link', { name: /Conhecer os sabores/ }).click();
+  await page.waitForFunction(() => scrollY > 50 && scrollY < innerHeight - 10);
+  await page.keyboard.press('Escape');
+  const stopped = await page.evaluate(() => scrollY);
+  const later = await page.evaluate(() => new Promise(resolve => setTimeout(() => resolve(scrollY), 300)));
+  expect(Math.abs(later - stopped)).toBeLessThan(2);
+  expect(new URL(page.url()).hash).toBe('');
+  await page.evaluate(() => scrollTo({ top: innerHeight, behavior: 'instant' }));
+  await expect.poll(() => reveal(page)).toBe(1);
+});
