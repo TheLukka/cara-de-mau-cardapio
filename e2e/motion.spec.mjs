@@ -33,7 +33,7 @@ for (const fallback of [false, true]) {
           time: Math.round(performance.now() - started),
           y: scrollY,
           top: catalog.getBoundingClientRect().top,
-          incoming: 1 - Number(getComputedStyle(pin).opacity),
+          incoming: 1 - Number(getComputedStyle(cover).opacity),
           catalogOpacity: Number(getComputedStyle(catalog).opacity),
           catalogHeight: catalog.offsetHeight,
           fadeHeight: pin.offsetHeight,

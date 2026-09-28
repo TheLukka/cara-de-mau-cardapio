@@ -7,7 +7,7 @@ async function openCover(page) {
 }
 
 const opacity = locator => locator.evaluate(element => Number(getComputedStyle(element).opacity));
-const reveal = page => page.locator('.landing-pin').evaluate(element => document.documentElement.classList.contains('scene-ready') ? 1 - Number(getComputedStyle(element).opacity) : 1);
+const reveal = page => page.locator('.landing-scene').evaluate(element => document.documentElement.classList.contains('scene-ready') ? 1 - Number(getComputedStyle(element).opacity) : 1);
 
 test('guarda e remove um sabor, persistindo após recarregar', async ({ page }) => {
   const errors = [];
@@ -191,7 +191,7 @@ test('fallback sem timeline nativa mantém as camadas estáveis em ambas as dire
   const end = await page.locator('#sabores').evaluate(element => element.offsetTop);
   for (const progress of [0.2, 0.4, 0.7, 1, 1.2, 0.7, 0.4, 0]) {
     await page.evaluate(top => scrollTo({ top, behavior: 'instant' }), end * progress);
-    const incoming = Math.max(0, Math.min(1, (progress - 0.1) / 0.9));
+    const incoming = Math.max(0, Math.min(1, progress));
     const expectedOpacity = incoming * incoming * (3 - 2 * incoming);
     await expect.poll(async () => Math.abs(await reveal(page) - expectedOpacity)).toBeLessThan(0.005);
     const geometry = await page.locator('.catalog-surface').evaluate(element => ({ top: element.getBoundingClientRect().top, transform: getComputedStyle(element).transform }));

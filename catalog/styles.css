@@ -192,7 +192,7 @@ a{color:inherit}
 .scene-ready #inicio{display:grid;align-items:start;overflow-anchor:none}
 .scene-ready .landing-track,.scene-ready .catalog-route{grid-area:1/1;align-self:start;min-width:0}
 .scene-ready .landing-track{height:calc(var(--scene-height) + var(--scene-runway));z-index:2;pointer-events:none;background:transparent}
-.scene-ready .landing-pin{position:sticky;top:0;height:var(--scene-height);overflow:hidden;background:var(--night);will-change:opacity}
+.scene-ready .landing-pin{position:sticky;top:0;height:var(--scene-height);overflow:hidden}
 .scene-ready .landing-scene{height:100%;min-height:0;will-change:transform,opacity}
 .scene-ready .landing-scene:not([inert]){pointer-events:auto}
 .hero-scroll{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--gold-pale);white-space:nowrap;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;min-height:28px}
@@ -214,9 +214,7 @@ a{color:inherit}
 .scene-ready.catalog-entered .catalog-route::after{display:none}
 .scene-ready.catalog-entered .catalog-surface{position:relative;top:auto;height:auto}
 .scene-native .landing-scene{animation:cover-away 1s cubic-bezier(.33333,0,.66667,1) both;animation-timeline:scroll(root block);animation-range:0px var(--scene-runway)}
-.scene-native .landing-pin{animation:catalog-reveal 1s cubic-bezier(.33333,0,.66667,1) both;animation-timeline:scroll(root block);animation-range:calc(var(--scene-runway) * .1) var(--scene-runway)}
 @keyframes cover-away{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.84)}}
-@keyframes catalog-reveal{from{opacity:1}to{opacity:0}}
 .catalog-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:88px;border-bottom:1px solid var(--line)}
 .catalog-nav>a:first-child{display:flex;align-items:center;min-height:60px}
 .catalog-nav img{display:block;width:130px;height:auto;max-height:48px;filter:brightness(.15)}

@@ -24,14 +24,12 @@
     lastProgress = progress;
     root.classList.toggle('catalog-entered', progress >= 1);
     // Native timelines keep the visual progress on the browser's scroll clock.
-    // Both fades are viewport-sized. Revealing the opaque catalog beneath a
-    // fading cover gives the same crossfade without compositing a 120-card
-    // translucent surface. Keep compositing bounded on mobile devices.
+    // One viewport-sized layer fades and scales. The opaque catalog underneath
+    // is revealed without nested alpha layers or a translucent 120-card list.
     if (!nativeTimeline) {
       const outgoing = ease(progress);
       cover.style.opacity = (1 - outgoing).toFixed(4);
       cover.style.transform = `scale(${(1 - outgoing * 0.16).toFixed(4)})`;
-      pin.style.opacity = (1 - ease(clamp((progress - 0.1) / 0.9))).toFixed(4);
     }
     const inCatalog = progress > 0.55;
     if (cover.inert !== inCatalog) cover.inert = inCatalog;
