@@ -150,6 +150,11 @@ test('rolagem separa as camadas da capa e ergue o mapa; subir reverte', async ({
   expect(layers.lastX).toBeGreaterThan(5);
   expect(await opacity(page.locator('.voyage-compass'))).toBeGreaterThan(0);
   expect(await cover.evaluate(element => element.getBoundingClientRect().width / innerWidth)).toBeCloseTo(1, 1);
+  // The header is already exposed: it must respond before the journey ends.
+  expect(await catalog.evaluate(element => element.inert)).toBe(false);
+  expect(await cover.evaluate(element => element.inert)).toBe(false);
+  await page.getByRole('link', { name: 'Voltar à capa', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end * 0.7);
   await expect.poll(() => reveal(page)).toBeGreaterThan(0.4);
   expect(await reveal(page)).toBeLessThan(0.9);

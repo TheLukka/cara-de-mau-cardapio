@@ -37,6 +37,7 @@ for (const fallback of [false, true]) {
           incoming: 1 - Math.max(0, sheet.getBoundingClientRect().top) / (innerHeight + 64),
           catalogOpacity: Number(getComputedStyle(catalog).opacity),
           catalogHeight: sheet.offsetHeight,
+          innerHeight: catalog.offsetHeight,
           fadeHeight: pin.offsetHeight,
           viewportHeight: innerHeight,
           outgoing: Number(getComputedStyle(cover).opacity),
@@ -64,7 +65,10 @@ for (const fallback of [false, true]) {
       expect(frame.transform).toBe('none');
       expect(frame.catalogOpacity).toBe(1);
       expect(frame.fadeHeight).toBeLessThanOrEqual(frame.viewportHeight + 1);
-      if (frame.y < end) expect(frame.catalogHeight).toBeLessThanOrEqual(frame.viewportHeight + 1);
+      if (frame.y < end) {
+        expect(frame.catalogHeight).toBeLessThanOrEqual(frame.viewportHeight + 1);
+        expect(frame.innerHeight).toBeLessThanOrEqual(frame.viewportHeight + 1);
+      }
       if (frame.y >= end) expect(Math.abs(frame.top - (end - frame.y))).toBeLessThan(2);
       else {
         expect(frame.top).toBeGreaterThanOrEqual(-1);

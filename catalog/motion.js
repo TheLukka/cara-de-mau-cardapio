@@ -55,8 +55,9 @@
         collectAnimations();
       }
       for (const animation of animations) animation.currentTime = progress * 1000;
-      const inCatalog = progress > 0.65;
-      const leavingCover = progress > 0.3;
+      // Keep exposed controls usable while the two scenes overlap.
+      const inCatalog = progress > 0.22;
+      const leavingCover = progress > 0.55;
       if (cover.inert !== leavingCover) cover.inert = leavingCover;
       if (catalog.inert === inCatalog) catalog.inert = !inCatalog;
     }
