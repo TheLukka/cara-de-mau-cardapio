@@ -70,7 +70,7 @@ jobs:
           cache: npm
       - name: Install from lockfile
         run: npm ci
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: End-to-end on desktop and mobile
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: End-to-end on desktop, mobile and iPhone WebKit
         run: npm run test:e2e
