@@ -1,5 +1,9 @@
 # Migração para GitHub e previews
 
+## Mudança de escopo em 26/09/2026
+
+Lukka escolheu manter um cardápio visual de consulta enquanto a proposta de pedidos não é validada pelo salão e pelo TI. A [Issue #3](https://github.com/TheLukka/cara-de-mau-cardapio/issues/3) e o [PR #4](https://github.com/TheLukka/cara-de-mau-cardapio/pull/4) tratam dessa mudança. O PR #4 foi empilhado sobre o PR #1, que ainda fornece a configuração Git/CI e não foi incorporado à `main`. Revise primeiro o PR #1; depois retargete o #4 para `main` antes de aprovar sua incorporação. A produção segue no upload anterior até um merge autorizado. Para o Preview atual, confira o commit mais recente no PR #4.
+
 ## Estado confirmado em 22/09/2026
 
 - Repositório principal **privado**: https://github.com/TheLukka/cara-de-mau-cardapio .

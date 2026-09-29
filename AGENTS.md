@@ -5,7 +5,7 @@
 - Leia `README.md`, `docs/FLUXO-AGENTE.md` e `VERCEL-TI.md`.
 - Confira branch, remotes e `git status`. Preserve mudanças do usuário.
 - Antes de editar para uma correção, melhoria ou nova função, encontre a Issue correspondente no GitHub ou crie uma. Não duplique Issues existentes. Registre tipo, objetivo, escopo e critérios de aceitação.
-- Trabalhe em uma branch `feat/<número>-…`, `fix/<número>-…` ou `chore/<número>-…` ligada à Issue, com uma tarefa por PR. Parta da `main` atualizada para tarefas futuras.
+- Trabalhe em uma branch `feat/<número>-…`, `fix/<número>-…` ou `chore/<número>-…` ligada à Issue, com uma tarefa por PR. Parta da `main` atualizada; se depender de um PR ainda aberto, use um PR empilhado com base nele e documente a dependência.
 - GitHub é o destino principal desejado. Confira em `docs/MIGRACAO-GITHUB.md` se a migração já foi concluída; não anuncie conexão, push, preview ou publicação sem evidência.
 - Não force pushes, não reescreva histórico e não apague a hospedagem anterior.
 
@@ -18,23 +18,21 @@
 
 ## O que este projeto é
 
-A Vercel publica uma **demonstração** para avaliação do TI, não um sistema de atendimento real. O código tem dois alvos distintos:
+A Vercel publica um **cardápio visual de consulta**, sem pedidos ou login. O código mantém um protótipo operacional anterior separado:
 
-1. `public/` + `demo/` → `npm run build:vercel` → `vercel-dist/`: perfis fictícios e solicitações locais no navegador.
-2. `public/` + `server/` + `db/` + `drizzle/` → `npm run build` → `dist/`: protótipo anterior Worker/D1 com autenticação específica do Sites.
+1. `catalog/` + `public/menu.js` + `public/assets/` → `npm run build:vercel` → `vercel-dist/`: somente cardápio com busca e filtros.
+2. `public/` + `demo/` e `server/` + `db/` + `drizzle/`: protótipos antigos de pedidos, mantidos no repositório, sem publicação na Vercel.
 
 Não troque de arquitetura, banco ou autenticação durante uma mudança visual. Não edite arquivos gerados em `dist/` ou `vercel-dist/`; altere as fontes. Não altere a identidade `.openai/hosting.json` nem migrações já aplicadas.
 
 ## Regras do produto
 
-- Rodízio não é atendimento à la carte. Uma solicitação não autoriza automaticamente o preparo.
-- Preserve os avisos de demonstração, a revisão por fatias e a indicação da mesa.
-- Limites iniciais de 3 sabores/6 fatias, uma solicitação ativa por mesa, pausa e aprovação manual são **propostas de teste**, não políticas aprovadas da empresa.
-- Preserve idempotência, isolamento de mesas e controle de transições.
-- LocalStorage e perfis simulados **não são segurança real**. Não diga que aparelhos estão sincronizados.
+- O site publicado é somente consulta. Não adicione ações de pedido, fatias, login, mesas ou cozinha sem nova Issue, validação da operação e autorização específica para mudar esse objetivo.
+- Preserve os 120 sabores e a origem das imagens/fontes. Não invente ingredientes, alergênicos, preços ou regras operacionais. Mantenha o aviso para confirmar ingredientes e disponibilidade com a equipe.
+- O rodízio não é atendimento à la carte. Não dê a entender que a página aceita pedidos ou garante que um sabor será servido.
+- Se a tarefa tratar dos protótipos antigos, preserve idempotência, isolamento de mesas e controle de transições. LocalStorage e perfis simulados **não são segurança real**.
 - Não conecte impressoras, Qeops, clientes reais ou produção sem uma tarefa e autorização específicas do TI.
-- Não remova `TESTE / NÃO PRODUZIR` das comandas demonstrativas.
-- Preserve os 120 sabores e a origem das imagens/fontes. Não invente ingredientes, alergênicos, preços ou regras operacionais.
+- Não remova `TESTE / NÃO PRODUZIR` das comandas dos protótipos antigos.
 
 ## Desenvolvimento e verificação
 
@@ -45,9 +43,9 @@ npm run verify
 npm run dev
 ```
 
-`verify` checa sintaxe, testes do protótipo/da simulação e o artefato da Vercel. `dev` abre somente a demonstração em `http://127.0.0.1:4173`, sem login/banco reais. Refaça o build e reinicie após editar.
+`verify` checa sintaxe, testes dos protótipos preservados e o artefato do cardápio. `dev` abre somente o cardápio em `http://127.0.0.1:4173`, sem login ou banco. Refaça o build e reinicie após editar.
 
-Para mudanças de interface, verifique celular/tablet e percorra mesa → fatias → confirmação → cozinha. Informe exatamente quais testes foram executados e quais não puderam ser feitos. Não apresente testes de DOM como validação física de impressão.
+Para mudanças de interface, verifique celular/tablet, busca, categorias e ausência de ações de pedido. Informe exatamente quais testes foram executados e quais não puderam ser feitos.
 
 ## Segurança e publicação
 
