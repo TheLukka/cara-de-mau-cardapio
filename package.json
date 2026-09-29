@@ -11,7 +11,7 @@
     "build": "node scripts/build.mjs",
     "build:vercel": "node scripts/build-vercel.mjs",
     "check": "node scripts/check.mjs",
-    "lint": "biome lint catalog e2e tests/favorites.test.mjs playwright.config.mjs",
+    "lint": "biome lint catalog e2e tests/favorites.test.mjs tests/theme.test.mjs playwright.config.mjs",
     "lint:unused": "knip --reporter compact",
     "lint:commits": "commitlint --last",
     "test:e2e": "playwright test",

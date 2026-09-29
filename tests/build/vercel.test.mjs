@@ -19,6 +19,7 @@ test('Vercel publica somente o cardápio de consulta com os 120 sabores', async 
   assert.equal(menu.length, 120);
   assert.equal(new Set(menu.map(item => item.id)).size, 120);
   const html = await read('index.html');
+  assert.match(html, /<html lang="pt-BR" data-theme="dark">/);
   assert.match(html, /Explore o cardápio/);
   assert.match(html, /Busque por sabor ou ingrediente/);
   assert.doesNotMatch(html, /(?:href|action)="\/?(?:login|cozinha|pedido|mesas|api\/orders)(?:\/|\?|"|#)/i);

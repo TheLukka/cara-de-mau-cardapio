@@ -3,10 +3,11 @@
   const root = document.documentElement;
   const key = 'cara-de-mau-theme';
 
-  // Apply a saved choice before the stylesheet paints the menu. A blocked
-  // storage API only makes the choice temporary; it never blocks the catalog.
+  // Start dark, including when storage is empty, invalid or unavailable.
+  // An explicit light choice is applied before the menu's first paint.
+  root.dataset.theme = 'dark';
   try {
-    if (localStorage.getItem(key) === 'dark') root.dataset.theme = 'dark';
+    if (localStorage.getItem(key) === 'light') root.dataset.theme = 'light';
   } catch { /* Private mode or restricted tablet storage. */ }
 
   document.addEventListener('DOMContentLoaded', () => {

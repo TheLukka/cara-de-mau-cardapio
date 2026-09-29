@@ -35,27 +35,30 @@ test('guarda e remove um sabor, persistindo após recarregar', async ({ page }) 
   expect(errors).toEqual([]);
 });
 
-test('modo escuro alterna sem perder favoritos e é lembrado após recarregar', async ({ page }) => {
+test('escuro é padrão e ambos os temas são lembrados sem perder favoritos', async ({ page }) => {
   test.setTimeout(25_000);
   await page.goto('/#sabores');
   await expect.poll(() => reveal(page)).toBe(1);
   const toggle = page.getByRole('button', { name: 'Modo escuro' });
-  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.locator('.catalog-surface').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(25, 20, 25)');
   const first = page.locator('.pizza-card').first();
   const name = await first.locator('h3').innerText();
   await first.getByRole('button', { name: `Adicionar ${name} aos favoritos` }).click();
   await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-  expect(await page.locator('.catalog-surface').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(25, 20, 25)');
-  expect(await first.evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(41, 33, 40)');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.locator('.catalog-surface').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(245, 240, 229)');
   await page.getByRole('searchbox').fill('camarão');
   await expect(page.locator('.pizza-card:visible')).toHaveCount(2);
   await page.reload();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#favorite-count')).toHaveText('1');
   await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-  expect(await page.locator('.catalog-surface').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(245, 240, 229)');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.locator('.catalog-surface').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(25, 20, 25)');
+  expect(await first.evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(41, 33, 40)');
+  await page.reload();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('modo escuro funciona sem armazenamento e cabe em telas de tablet e celular', async ({ page }) => {
@@ -68,11 +71,12 @@ test('modo escuro funciona sem armazenamento e cabe em telas de tablet e celular
   await page.goto('/#sabores');
   const toggle = page.getByRole('button', { name: 'Modo escuro' });
   await expect.poll(() => reveal(page)).toBe(1);
-  await toggle.click();
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.pizza-card:visible')).toHaveCount(120);
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.pizza-card:visible')).toHaveCount(120);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   for (const size of [{ width: 768, height: 1024 }, { width: 320, height: 568 }]) {
     await page.setViewportSize(size);
     expect(await page.evaluate(() => innerWidth)).toBe(size.width);
