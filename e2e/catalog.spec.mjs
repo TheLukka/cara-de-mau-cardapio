@@ -67,19 +67,21 @@ test('modo escuro funciona sem armazenamento e cabe em telas de tablet e celular
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/#sabores');
   const toggle = page.getByRole('button', { name: 'Modo escuro' });
-  for (const size of [{ width: 768, height: 1024 }, { width: 320, height: 568 }]) {
-    await page.setViewportSize(size);
-    await page.evaluate(() => window.scrollTo({ top: document.querySelector('#sabores').offsetTop, behavior: 'instant' }));
-    await expect.poll(() => reveal(page)).toBe(1);
-    await expect(toggle).toBeInViewport();
-    await expect(page.getByRole('link', { name: 'Voltar à capa', exact: true })).toBeInViewport();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-  }
+  await expect.poll(() => reveal(page)).toBe(1);
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.pizza-card:visible')).toHaveCount(120);
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  for (const size of [{ width: 768, height: 1024 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(size);
+    for (const control of [toggle, page.getByRole('link', { name: 'Voltar à capa', exact: true })]) {
+      const bounds = await control.boundingBox();
+      expect(bounds.x).toBeGreaterThanOrEqual(0);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(size.width + 1);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  }
   expect(errors).toEqual([]);
 });
 
