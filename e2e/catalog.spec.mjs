@@ -69,8 +69,10 @@ test('modo escuro funciona sem armazenamento e cabe em telas de tablet e celular
   const toggle = page.getByRole('button', { name: 'Modo escuro' });
   for (const size of [{ width: 768, height: 1024 }, { width: 320, height: 568 }]) {
     await page.setViewportSize(size);
+    await page.evaluate(() => window.scrollTo({ top: document.querySelector('#sabores').offsetTop, behavior: 'instant' }));
+    await expect.poll(() => reveal(page)).toBe(1);
     await expect(toggle).toBeInViewport();
-    await expect(page.getByRole('link', { name: 'Voltar à capa' })).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'Voltar à capa', exact: true })).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   }
   await toggle.click();
