@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "catalog/*.js",
+    "demo/*.js",
+    "public/*.js",
+    "server/worker.mjs",
+    "scripts/*.mjs",
+    "tests/**/*.mjs",
+    "e2e/**/*.mjs",
+    "playwright.config.mjs",
+    "commitlint.config.mjs",
+    "stryker.config.mjs"
+  ],
+  "ignoreDependencies": ["@stryker-mutator/command-runner"]
+}

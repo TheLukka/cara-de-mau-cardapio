@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,15 +8,38 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Cardápio de sabores · Cara de Mau</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preload" as="image" href="assets/logo.svg" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <script src="launch.js"></script>
+  <script src="motion.js" defer></script>
   <script src="menu.js" defer></script>
   <script src="favorites.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
+  <section class="launch-screen" id="launch-screen" aria-label="Abertura do cardápio">
+    <div class="launch-glow" aria-hidden="true"></div>
+    <div class="launch-content">
+      <span class="launch-emblem" aria-hidden="true">✦</span>
+      <div class="launch-logo-wrap">
+        <img class="launch-logo" src="assets/logo.svg" width="310" height="84" alt="Cara de Mau" fetchpriority="high">
+        <span class="launch-logo-sheen" aria-hidden="true"></span>
+      </div>
+      <span class="launch-caption">O MAPA DOS SABORES ESTÁ SE ABRINDO</span>
+      <span class="sr-only" role="status">Preparando o cardápio</span>
+      <span class="launch-progress" aria-hidden="true"><span></span></span>
+    </div>
+    <button class="launch-skip" type="button">Pular abertura <span aria-hidden="true">↗</span></button>
+  </section>
+  <div id="site-content">
   <a class="skip-link" href="#sabores">Pular para os sabores</a>
-  <header class="site-header">
+  <main id="inicio">
+    <div class="landing-track">
+      <div class="landing-pin">
+        <div class="landing-scene scene-motion">
+  <header class="site-header scene-motion">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="Cara de Mau, voltar ao início">
         <img src="assets/logo.svg" width="152" height="65" alt="Cara de Mau">
@@ -26,31 +49,48 @@
     </div>
   </header>
 
-  <main id="inicio">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-photo" aria-hidden="true"><img src="assets/hero.webp" width="946" height="775" alt="" fetchpriority="high"></div>
+      <div class="hero-photo" aria-hidden="true"><img class="scene-motion" src="assets/hero.webp" width="946" height="775" alt="" fetchpriority="high" decoding="async"></div>
       <div class="hero-shade" aria-hidden="true"></div>
+      <div class="voyage-compass scene-motion" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none" focusable="false" aria-hidden="true">
+          <circle cx="200" cy="200" r="176"/>
+          <circle cx="200" cy="200" r="158" stroke-dasharray="1 10"/>
+          <circle cx="200" cy="200" r="132"/>
+          <path d="M200 8V62M200 338V392M8 200H62M338 200H392M64 64L99 99M301 301L336 336M64 336L99 301M301 99L336 64"/>
+          <path d="M200 61L220 180L339 200L220 220L200 339L180 220L61 200L180 180Z"/>
+          <path d="M200 61L200 200L220 180ZM339 200L200 200L220 220ZM200 339L200 200L180 220ZM61 200L200 200L180 180Z" fill="currentColor" stroke="none"/>
+          <path d="M104 104L180 180M220 220L296 296M104 296L180 220M220 180L296 104"/>
+          <circle cx="200" cy="200" r="9" fill="currentColor"/>
+        </svg>
+      </div>
       <div class="container hero-inner">
-        <div class="hero-copy">
+        <div class="hero-copy scene-motion">
           <p class="overline"><span class="overline-mark">✦</span> Bem-vindo a bordo</p>
-          <h1 id="hero-title">Uma aventura<br>em cada <em>sabor.</em></h1>
+          <h1 id="hero-title"><span class="hero-title-line scene-motion">Uma aventura</span> <span class="hero-title-line scene-motion">em cada <em>sabor.</em></span></h1>
           <p class="hero-lead">Do primeiro pedaço ao último tesouro: navegue pelo cardápio e descubra o que vem por aí no rodízio.</p>
           <a class="hero-cta" href="#sabores">Conhecer os sabores <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-side"><span>PORTO CARA DE MAU</span><span>GRAMADO · RS</span></div>
       </div>
-      <div class="hero-rule" aria-hidden="true"></div>
+      <a class="hero-scroll scene-motion" href="#sabores"><span>Role para descobrir</span><span class="scroll-line" aria-hidden="true"></span><span aria-hidden="true">↓</span></a>
     </section>
-
-    <section class="intro" aria-label="Sobre o cardápio">
-      <div class="container intro-inner">
-        <div class="intro-title"><span class="small-star" aria-hidden="true">✦</span><p>O MAPA DOS SABORES</p><strong>O tesouro está<br>à mesa.</strong></div>
-        <p class="intro-copy">Passeie pelos sabores salgados e doces do Cara de Mau. Use a busca para encontrar aquele que chamou sua atenção e confirme ingredientes e disponibilidade com a tripulação.</p>
-        <div class="intro-stat"><strong>120</strong><span>sabores<br>para descobrir</span></div>
+        </div>
       </div>
-    </section>
+    </div>
 
-    <section class="menu-section" id="sabores" aria-labelledby="menu-heading">
+    <div class="catalog-anchor" id="sabores" tabindex="-1"></div>
+    <div class="catalog-route">
+    <div class="catalog-window scene-motion">
+    <div class="catalog-surface">
+    <nav class="catalog-nav container" aria-label="Navegação do cardápio">
+      <a href="#inicio" aria-label="Cara de Mau, voltar à capa"><img src="assets/logo.svg" width="130" height="56" alt="Cara de Mau"></a>
+      <div class="catalog-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true"><span class="theme-icon" aria-hidden="true">☀</span><span>Modo escuro</span></button>
+        <a class="back-to-cover" href="#inicio" aria-label="Voltar à capa"><span class="back-label">Voltar à capa</span><span aria-hidden="true">↑</span></a>
+      </div>
+    </nav>
+    <section class="menu-section" aria-labelledby="menu-heading">
       <div class="container">
         <div class="section-heading">
           <div><p class="section-kicker">ESCOLHA SUA ROTA</p><h2 id="menu-heading">Explore o cardápio<span class="heading-dot">.</span></h2></div>
@@ -58,13 +98,13 @@
         </div>
 
         <div class="filter-panel">
-          <div class="category-list" role="group" aria-label="Categoria de sabores">
+          <fieldset class="category-list"><legend class="sr-only">Categoria de sabores</legend>
             <button class="category active" type="button" data-category="all" aria-pressed="true">Todos <span>120</span></button>
             <button class="category" type="button" data-category="carne" aria-pressed="false">Com carne <span>57</span></button>
             <button class="category" type="button" data-category="veg" aria-pressed="false">Sem carne <span>28</span></button>
             <button class="category" type="button" data-category="doce" aria-pressed="false">Doces <span>35</span></button>
             <button class="category favorite-category" type="button" data-category="favorites" aria-pressed="false">★ Favoritos <span id="favorite-count">0</span></button>
-          </div>
+          </fieldset>
           <div class="filter-inputs">
             <label class="search-box" for="search">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
@@ -105,6 +145,9 @@
         </aside>
       </div>
     </section>
+    </div>
+    </div>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -113,5 +156,6 @@
       <a href="https://sabores.carademau.com.br/" target="_blank" rel="noopener noreferrer">Cardápio de origem <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
+  </div>
 </body>
 </html>
