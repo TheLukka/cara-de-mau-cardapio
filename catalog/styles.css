@@ -205,10 +205,10 @@ a{color:inherit}
   .hero h1{font-size:clamp(2.1rem,10.5vw,2.6rem)}
   .category{font-size:.8rem;padding-inline:9px}
   .category span{font-size:.66rem}
-  .catalog-nav{gap:4px}
-  .catalog-nav img{width:80px}
-  .catalog-actions{gap:4px}
-  .theme-toggle{padding-inline:7px}
+  .catalog-nav{width:100%;margin-inline:0;padding:10px 14px 12px;min-height:0;flex-wrap:wrap;gap:4px}
+  .catalog-nav>a:first-child{width:100%;min-height:36px}
+  .catalog-nav img{width:104px;max-height:36px}
+  .catalog-actions{width:100%;justify-content:space-between;gap:8px}
 }
 @media(hover:none){.pizza-card:hover{transform:none;box-shadow:0 4px 15px #3d23100a}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}

@@ -75,10 +75,11 @@ test('modo escuro funciona sem armazenamento e cabe em telas de tablet e celular
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   for (const size of [{ width: 768, height: 1024 }, { width: 320, height: 568 }]) {
     await page.setViewportSize(size);
+    expect(await page.evaluate(() => innerWidth)).toBe(size.width);
     for (const control of [toggle, page.getByRole('link', { name: 'Voltar à capa', exact: true })]) {
       const bounds = await control.boundingBox();
       expect(bounds.x).toBeGreaterThanOrEqual(0);
-      expect(bounds.x + bounds.width).toBeLessThanOrEqual(size.width + 1);
+      expect(bounds.x + bounds.width, JSON.stringify({ size, bounds })).toBeLessThanOrEqual(size.width + 1);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   }
