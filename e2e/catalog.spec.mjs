@@ -35,6 +35,61 @@ test('guarda e remove um sabor, persistindo após recarregar', async ({ page }) 
   expect(errors).toEqual([]);
 });
 
+test('escuro é padrão e ambos os temas são lembrados sem perder favoritos', async ({ page }) => {
+  test.setTimeout(25_000);
+  await page.goto('/#sabores');
+  await expect.poll(() => reveal(page)).toBe(1);
+  const toggle = page.getByRole('button', { name: 'Modo escuro' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.locator('.catalog-surface').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(25, 20, 25)');
+  const first = page.locator('.pizza-card').first();
+  const name = await first.locator('h3').innerText();
+  await first.getByRole('button', { name: `Adicionar ${name} aos favoritos` }).click();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.locator('.catalog-surface').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(245, 240, 229)');
+  await page.getByRole('searchbox').fill('camarão');
+  await expect(page.locator('.pizza-card:visible')).toHaveCount(2);
+  await page.reload();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#favorite-count')).toHaveText('1');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.locator('.catalog-surface').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(25, 20, 25)');
+  expect(await first.evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(41, 33, 40)');
+  await page.reload();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('modo escuro funciona sem armazenamento e cabe em telas de tablet e celular', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.getItem = () => { throw new Error('Armazenamento indisponível'); };
+    Storage.prototype.setItem = () => { throw new Error('Armazenamento indisponível'); };
+  });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/#sabores');
+  const toggle = page.getByRole('button', { name: 'Modo escuro' });
+  await expect.poll(() => reveal(page)).toBe(1);
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.pizza-card:visible')).toHaveCount(120);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  for (const size of [{ width: 768, height: 1024 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(size);
+    expect(await page.evaluate(() => innerWidth)).toBe(size.width);
+    for (const control of [toggle, page.getByRole('link', { name: 'Voltar à capa', exact: true })]) {
+      const bounds = await control.boundingBox();
+      expect(bounds.x).toBeGreaterThanOrEqual(0);
+      expect(bounds.x + bounds.width, JSON.stringify({ size, bounds })).toBeLessThanOrEqual(size.width + 1);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  }
+  expect(errors).toEqual([]);
+});
+
 test('busca e categorias não se tornam pedidos', async ({ page }) => {
   await page.goto('/#sabores');
   await expect.poll(() => reveal(page)).toBe(1);
