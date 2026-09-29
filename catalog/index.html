@@ -11,6 +11,7 @@
   <link rel="preload" as="image" href="assets/logo.svg" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
   <script src="launch.js"></script>
   <script src="motion.js" defer></script>
   <script src="menu.js" defer></script>
@@ -84,7 +85,10 @@
     <div class="catalog-surface">
     <nav class="catalog-nav container" aria-label="Navegação do cardápio">
       <a href="#inicio" aria-label="Cara de Mau, voltar à capa"><img src="assets/logo.svg" width="130" height="56" alt="Cara de Mau"></a>
-      <a class="back-to-cover" href="#inicio">Voltar à capa <span aria-hidden="true">↑</span></a>
+      <div class="catalog-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span>Modo escuro</span></button>
+        <a class="back-to-cover" href="#inicio" aria-label="Voltar à capa"><span class="back-label">Voltar à capa</span><span aria-hidden="true">↑</span></a>
+      </div>
     </nav>
     <section class="menu-section" aria-labelledby="menu-heading">
       <div class="container">

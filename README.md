@@ -1,6 +1,6 @@
 # Cara de Mau · Cardápio de sabores
 
-Cardápio visual responsivo com 120 sabores, busca por nome e ingrediente, filtros por categoria e favoritos salvos no próprio navegador. O alvo da Vercel é **somente consulta**: favoritos não são pedidos; não há seleção de fatias, login, mesas, cozinha, banco ou impressão. Os favoritos não sincronizam entre aparelhos e podem desaparecer ao limpar os dados do navegador. Ingredientes e disponibilidade devem ser confirmados com a equipe.
+Cardápio visual responsivo com 120 sabores, busca por nome e ingrediente, filtros por categoria, modo escuro opcional e favoritos salvos no próprio navegador. O alvo da Vercel é **somente consulta**: favoritos não são pedidos; não há seleção de fatias, login, mesas, cozinha, banco ou impressão. A escolha do tema e os favoritos não sincronizam entre aparelhos e podem desaparecer ao limpar os dados do navegador. Ingredientes e disponibilidade devem ser confirmados com a equipe.
 
 O protótipo antigo de pedidos permanece no repositório para estudo, sem ser enviado no build da Vercel. O fluxo de pedidos não foi aprovado para uso operacional no rodízio.
 
@@ -34,7 +34,7 @@ O pacote público `arch-contract` atende projetos TypeScript, mas o cardápio us
 
 | Caminho | Função |
 | --- | --- |
-| `catalog/index.html`, `catalog/styles.css`, `catalog/motion.js`, `catalog/launch.js`, `catalog/app.js`, `catalog/favorites.js` | Interface, animação de abertura/rolagem e favoritos locais |
+| `catalog/index.html`, `catalog/styles.css`, `catalog/motion.js`, `catalog/launch.js`, `catalog/theme.js`, `catalog/app.js`, `catalog/favorites.js` | Interface, modo escuro, animação de abertura/rolagem e favoritos locais |
 | `public/menu.js` | Nomes, descrições, ingredientes e categorias dos 120 sabores |
 | `public/assets/` | Logotipo, fotografia e fontes locais |
 | `scripts/build-vercel.mjs` | Copia somente os arquivos do cardápio para `vercel-dist/` |
@@ -54,6 +54,8 @@ Navegadores com `animation-timeline` e `animation-range` usam a linha de tempo d
 Com redução de movimento, a abertura usa uma logo estática breve e as seções ficam em fluxo normal. Telas inicialmente menores que 420 px de altura também usam fluxo normal para evitar cortar o conteúdo. A busca e os filtros continuam imediatos; os 120 textos são locais e não precisam de carregamento remoto. A foto principal carrega com prioridade, sem filtros raster em tempo real, e o logotipo do rodapé usa carregamento tardio. Um IntersectionObserver evita pintar cards distantes da tela: preserva suas dimensões reais, conteúdo e acessibilidade, sem alturas estimadas ou remoção de sabores. O foco revela o card imediatamente; sem suporte ao observador todos permanecem visíveis. Os testes E2E amostram o percurso do botão, verificam geometria/opacity, simulação de barras/teclado e fallback, além dos estados finais. Emulação não substitui a avaliação de fluidez em um iPhone físico.
 
 A saída do loading volta a iniciar as animações da capa: fotografia com aproximação suave e textos/botão com entrada em sequência. O disparo ocorre quando a capa é descoberta, inclusive ao pular a abertura. Com redução de movimento, esses efeitos permanecem desativados. Os efeitos não deixam transformações persistentes que disputem o hover do botão.
+
+Na navegação do cardápio, o botão **Modo escuro** alterna a paleta de fundo, cartões e controles sem recarregar ou alterar os favoritos. O modo claro continua padrão; quando permitido, a escolha é lembrada apenas neste navegador. `theme.js` aplica a preferência antes da folha de estilo para evitar uma piscada clara ao abrir o cardápio e funciona de forma temporária caso o armazenamento esteja bloqueado. A capa e o loading permanecem com a identidade original.
 
 ## Conteúdo e origem
 
