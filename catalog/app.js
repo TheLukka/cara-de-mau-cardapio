@@ -96,4 +96,13 @@
   document.getElementById('reset-filters').addEventListener('click',reset);
   document.getElementById('empty-reset').addEventListener('click',() => { reset(); search.focus(); });
   render();
+  // Cull paint, not layout or semantics. Keeping each card's real dimensions
+  // avoids estimated-height jumps, and opacity preserves the accessibility
+  // tree. Focus always reveals a card even before the observer runs.
+  if ('IntersectionObserver' in window) {
+    const nearbyCards = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.toggleAttribute('data-offscreen', !entry.isIntersecting);
+    }, { rootMargin: '800px 0px' });
+    for (const card of cards.values()) nearbyCards.observe(card);
+  }
 })();
