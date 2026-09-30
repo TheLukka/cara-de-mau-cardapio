@@ -25,7 +25,7 @@ npm run dev
 
 Abra `http://127.0.0.1:4173`. O comando `dev` reconstrói `vercel-dist/` e serve o cardápio. Após modificar os arquivos, pare e reinicie o servidor. Não são necessárias variáveis de ambiente para esse alvo.
 
-`npm run verify` confere sintaxe, executa testes dos protótipos preservados e verifica o build estático do cardápio. O GitHub Actions também executa esses checks nos PRs.
+`npm run verify` confere sintaxe, executa testes dos protótipos preservados e verifica o build estático do cardápio. O GitHub Actions também executa esses checks nos PRs e audita todas as dependências com `npm audit --audit-level=moderate`; alertas moderados ou superiores impedem o check de passar. A auditoria é datada, não uma garantia de invulnerabilidade.
 
 `npm run verify` inclui Biome nos fontes do cardápio, Knip para código/dependências não usados, testes unitários e de integração e um contrato que impede rotas de pedido no build estático. `npm run test:e2e` executa Playwright em desktop, celular Chromium e iPhone WebKit; no CI ele instala os dois motores e roda em outro job. O servidor local aplica os mesmos cabeçalhos de segurança do `vercel.json`, para detectar incompatibilidades antes de publicar. `npm run test:coverage` gera relatório LCOV dos testes de favoritos. O envio opcional ao Codecov só é ativado se o responsável configurar `CODECOV_TOKEN` para este repositório privado; não há envio atualmente confirmado. `commitlint` verifica as mensagens dos commits novos em PRs.
 
