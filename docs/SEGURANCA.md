@@ -20,11 +20,13 @@ As alterações só chegam à produção após revisão e merge autorizado do PR
 - O build tem lista explícita de assets, preserva licenças e rejeita links simbólicos nos assets aprovados. Arquivos adicionais no diretório não são publicados.
 - Testes de contrato e de navegador verificam os limites; dados fictícios de busca/favoritos não devem virar HTML executável. Os testes de navegador usam a mesma CSP no servidor local, não uma varredura de visitantes reais.
 
-O GitHub Actions já usa token somente de leitura, checkout sem persistir credenciais e SHAs fixos para checkout/setup-node. O upload opcional do Codecov ainda usa tag `v5`; antes de ativar `CODECOV_TOKEN`, revisar o fornecedor e fixar um SHA verificado. Não existe credencial de deploy neste workflow: a integração Git nativa da Vercel publica o resultado.
+O GitHub Actions usa token somente de leitura, checkout sem persistir credenciais e SHAs fixos para checkout/setup-node. Na correção da Issue #18, o upload opcional do Codecov também recebeu SHA fixo, resolvido da referência oficial `v5` em 30/09/2026. O upload continua desativado sem `CODECOV_TOKEN`; definir privacidade/fornecedor antes de configurá-lo. Não existe credencial de deploy neste workflow: a integração Git nativa da Vercel publica o resultado.
 
-### Dependências — pendência da Issue #18
+### Dependências — correção da Issue #18
 
-Em 30/09/2026, `npm audit --omit=dev --json` não encontrou alertas nas dependências de produção. A auditoria completa retornou 6 dependências com alertas moderados, sem altos/críticos: `@esbuild-kit/core-utils`, `@esbuild-kit/esm-loader`, `drizzle-kit`, `esbuild`, `qs` e `typed-rest-client`. Parte desses resultados é transitiva; não são necessariamente seis vulnerabilidades independentes. Essas ferramentas não entram no artefato estático, mas ainda precisam ser tratadas para proteger desenvolvimento/CI. Não foi aplicado `npm audit fix --force`: a troca major proposta para o Drizzle precisa de avaliação para não quebrar os protótipos preservados. O resultado desta revisão não significa que todos os riscos foram eliminados.
+Em 30/09/2026, a auditoria inicial completa retornou 6 dependências com alertas moderados. A correção usa overrides específicos: `@esbuild-kit/core-utils` passa a usar `esbuild@0.25.12`, já usado pelo próprio Drizzle, e `typed-rest-client` usa `qs@6.16.0`. O lockfile deixou de instalar a cópia vulnerável de esbuild e seus binários; não houve downgrade do Drizzle nem troca das dependências diretas.
+
+Após `npm ci`, `npm audit --audit-level=moderate` retornou **zero vulnerabilidades conhecidas** e `npm run verify` passou. O CI também executa a auditoria completa e falha para alertas moderados ou superiores. Esse resultado é datado e depende dos advisories conhecidos: não garante ausência de riscos. Os pacotes legados esbuild-kit ainda estão depreciados, fora do artefato público; reavaliar os overrides quando o Drizzle atualizar sua cadeia. O gerador Drizzle deve ser verificado somente em cópia temporária, sem escrever migrações no repositório ou acessar banco real.
 
 ## Checklist do titular e do TI — não confirmado nesta revisão
 

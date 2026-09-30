@@ -24,6 +24,14 @@
     "test:build": "npm run build:vercel && node --test tests/build/*.test.mjs",
     "verify": "npm run check && npm run lint && npm run lint:unused && npm test && npm run test:build"
   },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    },
+    "typed-rest-client": {
+      "qs": "6.16.0"
+    }
+  },
   "devDependencies": {
     "@biomejs/biome": "2.5.14",
     "@commitlint/cli": "21.2.3",
