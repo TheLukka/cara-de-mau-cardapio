@@ -8,9 +8,10 @@ O protótipo antigo de pedidos permanece no repositório para estudo, sem ser en
 
 - Repositório principal: [TheLukka/cara-de-mau-cardapio](https://github.com/TheLukka/cara-de-mau-cardapio), privado.
 - Projeto conectado à Vercel: `cara-de-mau-rodizio-demo`.
-- A [Issue #3](https://github.com/TheLukka/cara-de-mau-cardapio/issues/3) acompanha a mudança para cardápio visual. Enquanto seu PR não for aprovado e incorporado à `main`, a versão de produção pode continuar mostrando a demonstração anterior.
+- Produção aprovada publicada em 29/09/2026 pela integração Git, na `main` (`9969372f`): [abrir cardápio](https://cara-de-mau-rodizio-demo.vercel.app/). O build contém a versão visual com favoritos, animações e tema escuro padrão, sem o protótipo de pedidos.
 - A integração Git cria um Preview a cada atualização de branch. O merge na `main` pode atualizar a produção; não deve ser feito automaticamente.
 - [Instruções para agentes](AGENTS.md) · [Fluxo de Issues e PRs](docs/FLUXO-AGENTE.md) · [Histórico da migração](docs/MIGRACAO-GITHUB.md).
+- [Segurança e responsabilidades das contas/DNS](docs/SEGURANCA.md). Os reforços da Issue #17 exigem revisão do PR antes de atualizar produção; não representam proteção de conta ou domínio já configurada.
 
 ## Executar e validar
 
