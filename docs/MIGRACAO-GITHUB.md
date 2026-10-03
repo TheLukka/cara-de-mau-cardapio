@@ -1,5 +1,16 @@
 # Migração para GitHub e previews
 
+## Estado atual confirmado em 30/09/2026
+
+- Lukka revisou a versão visual e autorizou sua publicação. Os PRs #16 → #14 → #12 → #11 → #10 → #9 → #4 → #1 foram incorporados, preservando a cadeia de dependências antes do merge final na `main`.
+- Produção Git publicada em 29/09/2026, às 20:00 UTC (17:00 Brasília), no commit `9969372fcd71aad8be2b30c86761579a78356082`; deployment `dpl_HmcANdMBeQXQnUQNxmE49Jo2B6x1`, READY.
+- Endereço público conferido: https://cara-de-mau-rodizio-demo.vercel.app/ . Loading, acesso aos sabores e tema escuro padrão foram verificados; o build mantém 120 sabores e não publica rotas do protótipo.
+- A árvore publicada coincide com a versão aprovada (`fcd004db`): comparação GitHub sem arquivos diferentes. Nesse commit aprovado, os jobs `verify` e `browser` passaram, com 48/48 testes Playwright. Isso não garante desempenho num tablet físico.
+- Domínio personalizado ainda não configurado. Observabilidade externa (Issue #8) e avaliação física de desempenho (Issue #13) permanecem pendentes.
+- A cópia local conserva a ancestralidade Sites original. Nesta revisão de segurança, o transporte Git local não obteve autenticação; a branch do GitHub partiu da `main` real pelo conector autorizado, com conteúdo local conferido. Não enviar a ancestralidade local sobre a `main`, não extrair tokens nem usar force push.
+
+As seções datadas abaixo são um registro histórico, não o estado atual dos PRs e da produção.
+
 ## Mudança de escopo em 26/09/2026
 
 Lukka escolheu manter um cardápio visual de consulta enquanto a proposta de pedidos não é validada pelo salão e pelo TI. A [Issue #3](https://github.com/TheLukka/cara-de-mau-cardapio/issues/3) e o [PR #4](https://github.com/TheLukka/cara-de-mau-cardapio/pull/4) tratam dessa mudança. O PR #4 foi empilhado sobre o PR #1, que ainda fornece a configuração Git/CI e não foi incorporado à `main`. Revise primeiro o PR #1; depois retargete o #4 para `main` antes de aprovar sua incorporação. A produção segue no upload anterior até um merge autorizado. Para o Preview atual, confira o commit mais recente no PR #4.
@@ -41,7 +52,7 @@ Atualize este documento quando cada etapa for realmente concluída; não trate a
 - [x] Abrir PR da organização do projeto sem merge automático.
 - [x] Verificar GitHub Actions no commit inicial do PR (`064ff631`).
 - [x] Verificar GitHub Actions e uma publicação Preview no mesmo commit (`44beeac8`).
-- [ ] Revisar o preview com Lukka antes de promover/atualizar a produção.
+- [x] Revisar o preview com Lukka e publicar a versão visual após autorização (29/09/2026).
 
 ## Build da Vercel
 

@@ -10,9 +10,10 @@ A proposta anterior de solicitações por fatias não avançou para validação 
 
 - Projeto Vercel existente: `cara-de-mau-rodizio-demo` no espaço `edulukauu-5012`. Reutilizar esse projeto, sem mexer no cardápio original.
 - Repositório privado: `TheLukka/cara-de-mau-cardapio`; a integração Git cria Previews das branches.
-- `main` é a branch de produção. A nova interface chega primeiro ao Preview da Issue #3; só após revisão e autorização deve haver merge.
+- `main` é a branch de produção. A versão visual aprovada foi publicada em 29/09/2026 no commit `9969372f`; novas alterações continuam exigindo Preview, revisão e autorização antes do merge.
 - `vercel.json` usa Node.js 24, `npm ci`, `npm run build:vercel` e saída `vercel-dist/`. O site estático não exige variáveis de ambiente nem banco.
 - `X-Robots-Tag` e `robots.txt` pedem que mecanismos de busca não indexem esta versão. Isso não é autenticação.
+- Consulte [SEGURANCA.md](docs/SEGURANCA.md) para os controles do cardápio e os itens de conta/DNS que precisam de verificação pelo titular/TI.
 
 Não publique `npm run build` na Vercel: esse comando pertence ao protótipo Worker/D1 anterior. Não adicione uma segunda automação de deploy com token; GitHub Actions executa os testes, e a integração Git nativa gera o Preview.
 

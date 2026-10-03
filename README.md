@@ -8,9 +8,10 @@ O protótipo antigo de pedidos permanece no repositório para estudo, sem ser en
 
 - Repositório principal: [TheLukka/cara-de-mau-cardapio](https://github.com/TheLukka/cara-de-mau-cardapio), privado.
 - Projeto conectado à Vercel: `cara-de-mau-rodizio-demo`.
-- A [Issue #3](https://github.com/TheLukka/cara-de-mau-cardapio/issues/3) acompanha a mudança para cardápio visual. Enquanto seu PR não for aprovado e incorporado à `main`, a versão de produção pode continuar mostrando a demonstração anterior.
+- Produção aprovada publicada em 29/09/2026 pela integração Git, na `main` (`9969372f`): [abrir cardápio](https://cara-de-mau-rodizio-demo.vercel.app/). O build contém a versão visual com favoritos, animações e tema escuro padrão, sem o protótipo de pedidos.
 - A integração Git cria um Preview a cada atualização de branch. O merge na `main` pode atualizar a produção; não deve ser feito automaticamente.
 - [Instruções para agentes](AGENTS.md) · [Fluxo de Issues e PRs](docs/FLUXO-AGENTE.md) · [Histórico da migração](docs/MIGRACAO-GITHUB.md).
+- [Segurança e responsabilidades das contas/DNS](docs/SEGURANCA.md). Os reforços da Issue #17 exigem revisão do PR antes de atualizar produção; não representam proteção de conta ou domínio já configurada.
 
 ## Executar e validar
 
@@ -24,9 +25,9 @@ npm run dev
 
 Abra `http://127.0.0.1:4173`. O comando `dev` reconstrói `vercel-dist/` e serve o cardápio. Após modificar os arquivos, pare e reinicie o servidor. Não são necessárias variáveis de ambiente para esse alvo.
 
-`npm run verify` confere sintaxe, executa testes dos protótipos preservados e verifica o build estático do cardápio. O GitHub Actions também executa esses checks nos PRs.
+`npm run verify` confere sintaxe, executa testes dos protótipos preservados e verifica o build estático do cardápio. O GitHub Actions também executa esses checks nos PRs e audita todas as dependências com `npm audit --audit-level=moderate`; alertas moderados ou superiores impedem o check de passar. A auditoria é datada, não uma garantia de invulnerabilidade.
 
-`npm run verify` inclui Biome nos fontes do cardápio, Knip para código/dependências não usados, testes unitários e de integração e um contrato que impede rotas de pedido no build estático. `npm run test:e2e` executa Playwright em desktop, celular Chromium e iPhone WebKit; no CI ele instala os dois motores e roda em outro job. O servidor local aplica os mesmos cabeçalhos de segurança do `vercel.json`, para detectar incompatibilidades antes de publicar. `npm run test:coverage` gera relatório LCOV dos testes de favoritos. O envio opcional ao Codecov só é ativado se o responsável configurar `CODECOV_TOKEN` para este repositório privado; não há envio atualmente confirmado. `commitlint` verifica as mensagens dos commits novos em PRs.
+`npm run verify` inclui Biome nos fontes do cardápio, Knip para código/dependências não usados, testes unitários e de integração e um contrato que impede rotas de pedido no build estático. O uso aprovado é em tablets Samsung: o CI instala Chromium e valida desktop, celular e tablets com toque em retrato (800 × 1280) e paisagem (1280 × 800). Essas telas são representativas; a fluidez no aparelho físico deve ser conferida pelo TI. `npm run test:e2e` mantém também o projeto iPhone WebKit para execução manual, opcional por decisão de Lukka em 03/10/2026; instalar esse motor quando for usá-lo. O servidor local aplica os mesmos cabeçalhos de segurança do `vercel.json`, para detectar incompatibilidades antes de publicar. `npm run test:coverage` gera relatório LCOV dos testes de favoritos. O envio opcional ao Codecov só é ativado se o responsável configurar `CODECOV_TOKEN` para este repositório privado; não há envio atualmente confirmado. `commitlint` verifica as mensagens dos commits novos em PRs.
 
 O pacote público `arch-contract` atende projetos TypeScript, mas o cardápio usa JavaScript; aqui o contrato é um teste do artefato publicado. `npm run test:mutation` roda Stryker nos favoritos sob demanda (mais demorado que o check de cada PR). [Observabilidade](docs/OBSERVABILIDADE.md): nenhuma das quatro plataformas foi instalada sem definição de provedor, privacidade e autorização do TI (Issue #8).
 
