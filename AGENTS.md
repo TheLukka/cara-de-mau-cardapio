@@ -29,6 +29,7 @@ Não troque de arquitetura, banco ou autenticação durante uma mudança visual.
 
 - O site publicado é somente consulta. Não adicione ações de pedido, fatias, login, mesas ou cozinha sem nova Issue, validação da operação e autorização específica para mudar esse objetivo.
 - Preserve os 120 sabores e a origem das imagens/fontes. Não invente ingredientes, alergênicos, preços ou regras operacionais. Mantenha o aviso para confirmar ingredientes e disponibilidade com a equipe.
+- O uso aprovado é em tablets Samsung. Valide Chromium com toque em retrato e paisagem, além de celular/desktop. Em 03/10/2026, Lukka dispensou investigação obrigatória de iPhone: WebKit continua disponível para testes manuais, sem bloquear a publicação. Emulação não prova fluidez num tablet físico.
 - O rodízio não é atendimento à la carte. Não dê a entender que a página aceita pedidos ou garante que um sabor será servido.
 - Se a tarefa tratar dos protótipos antigos, preserve idempotência, isolamento de mesas e controle de transições. LocalStorage e perfis simulados **não são segurança real**.
 - Não conecte impressoras, Qeops, clientes reais ou produção sem uma tarefa e autorização específicas do TI.

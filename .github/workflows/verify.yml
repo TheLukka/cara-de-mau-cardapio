@@ -72,9 +72,8 @@ jobs:
           cache: npm
       - name: Install from lockfile
         run: npm ci
-      - name: Install Chromium and WebKit
-        run: npx playwright install --with-deps chromium webkit
-      - name: End-to-end on desktop, mobile and iPhone WebKit
-        # motion.spec.mjs opts into a display; functional tests stay headless.
-        # Keep the real clock and every assertion; no retries or skipped cases.
-        run: xvfb-run --auto-servernum npm run test:e2e -- --workers=1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end on desktop, mobile and Samsung tablet layouts
+        # Samsung tablets are the approved target. WebKit remains a manual project.
+        run: npm run test:e2e -- --project=desktop --project=mobile --project=tablet-landscape --project=tablet-portrait --workers=1

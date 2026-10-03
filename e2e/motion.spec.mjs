@@ -3,9 +3,6 @@ import { test, expect } from '@playwright/test';
 // Keep timing measurements free of DOM snapshot recording. Functional
 // tests retain tracing in catalog.spec.mjs for failure diagnostics.
 test.use({ trace: 'off' });
-// CI supplies Xvfb: only frame measurements need the active compositor.
-// Functional emulation keeps its existing headless environment.
-if (process.env.CI) test.use({ headless: false });
 
 async function openCover(page) {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
