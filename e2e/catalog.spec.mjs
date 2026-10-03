@@ -216,7 +216,9 @@ test('rolagem separa as camadas da capa e ergue o mapa; subir reverte', async ({
   const catalogTop = await catalog.evaluate(element => element.getBoundingClientRect().top);
   expect(catalogTop).toBeGreaterThan(0);
   expect(catalogTop).toBeLessThan(end * 0.5);
-  expect(await page.evaluate(() => Boolean(document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('.catalog-surface')))).toBe(true);
+  // WebKit's hit-test map can settle after the scroll position/style reads.
+  // Await the same target, rather than sampling an intermediate compositor map.
+  await expect.poll(() => page.evaluate(() => Boolean(document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('.catalog-surface')))).toBe(true);
 
   await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end + 200);
   await expect.poll(() => reveal(page)).toBe(1);
