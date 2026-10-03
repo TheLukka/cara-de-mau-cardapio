@@ -75,4 +75,6 @@ jobs:
       - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
       - name: End-to-end on desktop, mobile and iPhone WebKit
-        run: npm run test:e2e
+        # Provide an active display/compositor for WebKit motion measurements.
+        # Keep the real clock and every assertion; no retries or skipped cases.
+        run: xvfb-run --auto-servernum npm run test:e2e -- --headed --workers=1
