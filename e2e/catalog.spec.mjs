@@ -208,6 +208,9 @@ test('rolagem separa as camadas da capa e ergue o mapa; subir reverte', async ({
   expect(await cover.evaluate(element => element.inert)).toBe(false);
   await page.getByRole('link', { name: 'Voltar à capa', exact: true }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  // scrollY rounds to 0 a frame or two before the button journey ends; wait for
+  // its final focus so the journey cannot pull the next scroll back to the top.
+  await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('inicio');
   await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end * 0.7);
   await expect.poll(() => reveal(page)).toBeGreaterThan(0.4);
   expect(await reveal(page)).toBeLessThan(0.9);
