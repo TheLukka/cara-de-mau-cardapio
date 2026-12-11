@@ -47,9 +47,6 @@ a{color:inherit}
 .header-link:hover{background:#ffffff12;border-color:var(--gold)}
 .header-link span{color:var(--gold);font-size:1.2rem;line-height:1}
 .hero{position:relative;isolation:isolate;overflow:hidden;color:#fff8eb;background:var(--night);flex:1;display:flex;min-height:0}
-.hero-photo{position:absolute;inset:-11% -3% -11% 39%;z-index:-2;transform:scale(1.035)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 37%}
-.launch-reveal .hero-photo{animation:scene-enter .95s cubic-bezier(.18,.7,.2,1) backwards}
 .launch-reveal .hero-copy>*{animation:copy-enter .68s cubic-bezier(.18,.7,.2,1) backwards}
 .launch-reveal .hero-copy>*:nth-child(2){animation-delay:.1s}
 .launch-reveal .hero-copy>*:nth-child(3){animation-delay:.17s}
@@ -162,8 +159,6 @@ a{color:inherit}
   .brand img{width:116px;max-height:58px}
   .header-label{display:none}
   .header-link{border:0;padding:10px 0 10px 8px;font-size:.82rem;gap:7px}
-  .hero-photo{inset:-11% -3%}
-  .hero-photo img{object-position:59% 36%}
   .hero-shade{background:linear-gradient(90deg,#1b1114d9,#1b11146b),linear-gradient(0deg,#1b1114 2%,#1b1114ad 34%,#1b111448 75%,#1b11146b)}
   .hero-inner{padding-block:32px 78px;align-items:center}
   .hero-copy{width:100%;max-width:570px;padding:0}
@@ -252,17 +247,15 @@ a{color:inherit}
 .scene-native .scene-motion{animation-play-state:running;animation-timeline:scroll(root block);animation-range:0px var(--scene-runway)}
 .scene-ready .landing-scene{animation-name:voyage-cover}
 .scene-ready .site-header{animation-name:voyage-header}
-.scene-ready .hero-photo img{animation-name:voyage-photo}
 .scene-ready .hero-copy{animation-name:voyage-copy}
 .scene-ready .hero-title-line:first-child{animation-name:voyage-title-first}
 .scene-ready .hero-title-line:last-child{animation-name:voyage-title-last}
 .scene-ready .hero-scroll{animation-name:voyage-cue}
 .scene-ready .voyage-compass{animation-name:voyage-compass}
 .scene-ready .catalog-window{animation-name:voyage-sheet}
-.scene-ready:not(.catalog-entered) :is(.hero-photo img,.hero-copy,.catalog-window){will-change:transform}
+.scene-ready:not(.catalog-entered) :is(.hero-copy,.catalog-window){will-change:transform}
 @keyframes voyage-cover{0%,55%{opacity:1}100%{opacity:0}}
 @keyframes voyage-header{0%{opacity:1;transform:translateY(0)}45%,100%{opacity:0;transform:translateY(-24px)}}
-@keyframes voyage-photo{0%{transform:translateY(0) scale(1)}100%{transform:translateY(6%) scale(1.2)}}
 @keyframes voyage-copy{0%{opacity:1;transform:translateY(0)}18%{opacity:1}65%,100%{opacity:0;transform:translateY(calc(var(--scene-height) * -.13))}}
 @keyframes voyage-title-first{0%{transform:translateX(0) rotate(0)}75%,100%{transform:translateX(-18%) rotate(-2deg)}}
 @keyframes voyage-title-last{0%{transform:translateX(0) rotate(0)}75%,100%{transform:translateX(10%) rotate(1deg)}}
