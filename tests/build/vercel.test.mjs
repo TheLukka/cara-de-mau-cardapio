@@ -64,9 +64,9 @@ test('servidor local serve cardápio e assets, mas não rotas de pedidos', async
   const config = JSON.parse(await readFile('vercel.json', 'utf8'));
   for (const { key, value } of config.headers[0].headers) assert.equal(response.headers.get(key), value);
   assert.match(response.headers.get('content-type'), /text\/html/);
-  const image = await fetch(base + '/assets/hero.webp');
-  assert.equal(image.headers.get('content-type'), 'image/webp');
-  assert.deepEqual(Buffer.from(await image.arrayBuffer()), await readFile(path.join(root, 'assets/hero.webp')));
+  const image = await fetch(base + '/assets/logo.svg');
+  assert.equal(image.headers.get('content-type'), 'image/svg+xml');
+  assert.deepEqual(Buffer.from(await image.arrayBuffer()), await readFile(path.join(root, 'assets/logo.svg')));
   assert.equal((await fetch(base + '/menu.js', { method: 'HEAD' })).status, 200);
   for (const route of ['/login', '/admin', '/mesas', '/cozinha', '/avaliacao', '/api/orders', '/.env', '/package.json', '/%2e%2e%2fpackage.json']) {
     assert.equal((await fetch(base + route)).status, 404, route);
