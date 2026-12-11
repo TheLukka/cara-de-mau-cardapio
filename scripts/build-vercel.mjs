@@ -13,7 +13,7 @@ await cp(path.join(root, 'public', 'menu.js'), path.join(output, 'menu.js'));
 // This is a public artifact: never copy an entire source directory. New assets
 // must be explicitly reviewed here and in the publication contract tests.
 const publicAssets = [
-  'logo.svg', 'hero.webp', 'fonts.css',
+  'logo.svg', 'fonts.css',
   'font-0.ttf', 'font-1.ttf', 'font-2.ttf', 'font-3.ttf',
   'font-4.ttf', 'font-5.ttf', 'font-6.ttf',
   'LICENSE-cinzel.txt', 'LICENSE-dmsans.txt'
