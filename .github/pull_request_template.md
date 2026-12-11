@@ -14,7 +14,7 @@
 - [ ] `npm ci` e `npm run verify` passaram.
 - [ ] Conferi os checks e o Preview da Vercel para o commit mais recente; URL abaixo.
 - [ ] Se houver mudança visual, testei celular/tablet e anexei evidência.
-- [ ] Preservei a faixa de demonstração e não conectei produção/impressora.
+- [ ] Preservei a faixa de demonstração e não conectei produção nem sistemas externos.
 - [ ] Não há credenciais, dados reais de clientes nem informações internas no diff.
 
 Preview:

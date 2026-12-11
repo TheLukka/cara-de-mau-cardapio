@@ -138,7 +138,6 @@ test('abertura anima a logo em nova visita e ao recarregar', async ({ page }) =>
   // and the 720 ms exit may exceed Playwright's default five-second wait.
   await expect(page.locator('#launch-screen')).toBeHidden({ timeout: 7000 });
   expect(await page.evaluate(() => window.openingTimes.exiting - window.openingTimes.started)).toBeGreaterThanOrEqual(3290);
-  expect(await page.locator('.hero-photo').evaluate(element => getComputedStyle(element).animationName)).toBe('scene-enter');
   expect(await page.locator('.hero-copy h1').evaluate(element => getComputedStyle(element).animationName)).toBe('copy-enter');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('#launch-screen')).toBeVisible();
@@ -198,9 +197,8 @@ test('rolagem separa as camadas da capa e ergue o mapa; subir reverte', async ({
   await expect.poll(() => reveal(page)).toBeGreaterThan(0.1);
   const layers = await page.evaluate(() => {
     const matrix = selector => new DOMMatrixReadOnly(getComputedStyle(document.querySelector(selector)).transform);
-    return { photoScale: matrix('.hero-photo img').a, firstX: matrix('.hero-title-line:first-child').e, lastX: matrix('.hero-title-line:last-child').e };
+    return { firstX: matrix('.hero-title-line:first-child').e, lastX: matrix('.hero-title-line:last-child').e };
   });
-  expect(layers.photoScale).toBeGreaterThan(1.01);
   expect(layers.firstX).toBeLessThan(-5);
   expect(layers.lastX).toBeGreaterThan(5);
   expect(await opacity(page.locator('.voyage-compass'))).toBeGreaterThan(0);
@@ -210,6 +208,9 @@ test('rolagem separa as camadas da capa e ergue o mapa; subir reverte', async ({
   expect(await cover.evaluate(element => element.inert)).toBe(false);
   await page.getByRole('link', { name: 'Voltar à capa', exact: true }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  // scrollY rounds to 0 a frame or two before the button journey ends; wait for
+  // its final focus so the journey cannot pull the next scroll back to the top.
+  await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('inicio');
   await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), end * 0.7);
   await expect.poll(() => reveal(page)).toBeGreaterThan(0.4);
   expect(await reveal(page)).toBeLessThan(0.9);

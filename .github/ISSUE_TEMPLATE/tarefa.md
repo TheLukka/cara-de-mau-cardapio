@@ -24,7 +24,7 @@ assignees: ""
 
 ## Fora do escopo
 
-Não conectar pedidos reais, impressoras nem mudar arquitetura sem autorização específica.
+Não conectar pedidos reais, sistemas externos nem mudar arquitetura sem autorização específica.
 
 ## Entrega esperada
 

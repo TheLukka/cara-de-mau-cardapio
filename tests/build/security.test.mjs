@@ -8,7 +8,7 @@ import { once } from 'node:events';
 import { createDemoServer } from '../../scripts/serve-demo.mjs';
 
 const expectedAssets = [
-  'logo.svg', 'hero.webp', 'fonts.css',
+  'logo.svg', 'fonts.css',
   'font-0.ttf', 'font-1.ttf', 'font-2.ttf', 'font-3.ttf',
   'font-4.ttf', 'font-5.ttf', 'font-6.ttf',
   'LICENSE-cinzel.txt', 'LICENSE-dmsans.txt'

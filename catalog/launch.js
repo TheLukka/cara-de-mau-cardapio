@@ -58,7 +58,7 @@
         if (finished) return;
         root.classList.add('launch-started');
         requestAnimationFrame(() => requestAnimationFrame(() => {
-          const ready = Promise.all([parsed, decode(document.querySelector('.hero-photo img'))]);
+          const ready = parsed;
           Promise.all([wait(reduced.matches ? 650 : 3300), Promise.race([ready, wait(3600)])]).then(() => release());
         }));
       });
