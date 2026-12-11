@@ -28,8 +28,10 @@
     "@esbuild-kit/core-utils": {
       "esbuild": "0.25.12"
     },
+    "glob": "15.0.3",
+    "minimatch": "11.0.12",
     "typed-rest-client": {
-      "qs": "6.16.0"
+      "qs": "6.17.2"
     }
   },
   "devDependencies": {
