@@ -2,7 +2,7 @@
 
 ## Antes de editar
 
-- Leia `README.md`, `docs/FLUXO-AGENTE.md` e `VERCEL-TI.md`.
+- Leia `README.md` e `docs/FLUXO-AGENTE.md`.
 - Confira branch, remotes e `git status`. Preserve mudanças do usuário.
 - Antes de editar para uma correção, melhoria ou nova função, encontre a Issue correspondente no GitHub ou crie uma. Não duplique Issues existentes. Registre tipo, objetivo, escopo e critérios de aceitação.
 - Trabalhe em uma branch `feat/<número>-…`, `fix/<número>-…` ou `chore/<número>-…` ligada à Issue, com uma tarefa por PR. Parta da `main` atualizada; se depender de um PR ainda aberto, use um PR empilhado com base nele e documente a dependência.
@@ -32,7 +32,7 @@ Não troque de arquitetura, banco ou autenticação durante uma mudança visual.
 - O uso aprovado é em tablets Samsung. Valide Chromium com toque em retrato e paisagem, além de celular/desktop. Em 03/10/2026, Lukka dispensou investigação obrigatória de iPhone: WebKit continua disponível para testes manuais, sem bloquear a publicação. Emulação não prova fluidez num tablet físico.
 - O rodízio não é atendimento à la carte. Não dê a entender que a página aceita pedidos ou garante que um sabor será servido.
 - Se a tarefa tratar dos protótipos antigos, preserve idempotência, isolamento de mesas e controle de transições. LocalStorage e perfis simulados **não são segurança real**.
-- Não conecte impressoras, Qeops, clientes reais ou produção sem uma tarefa e autorização específicas do TI.
+- Não conecte sistemas externos, clientes reais ou produção sem uma tarefa e autorização específicas do TI.
 - Não remova `TESTE / NÃO PRODUZIR` das comandas dos protótipos antigos.
 
 ## Desenvolvimento e verificação
